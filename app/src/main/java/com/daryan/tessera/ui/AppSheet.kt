@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.runtime.rememberCoroutineScope
@@ -159,14 +160,14 @@ fun AppSheet(
                     Spacer(Modifier.width(8.dp))
                 }
                 Text(
-                    blocker ?: if (needsInstall) "安装 ${app.name}" else "打开 ${app.name}",
+                    blocker ?: if (needsInstall) i18n("安装 ${app.name}", "Install ${app.name}") else i18n("打开 ${app.name}", "Open ${app.name}"),
                     style = MaterialTheme.typography.titleSmall,
                 )
             }
             if (needsInstall && blocker == null) {
                 Text(
-                    if (app.flatpak != null) "在后台从 Flathub 向此引擎的 Linux 系统安装 ${app.flatpak.app}；可在“安装”中查看进度。"
-                    else "在后台用 apt 安装 ${app.packages.joinToString()}；可在“安装”中查看进度。",
+                    if (app.flatpak != null) i18n("在后台从 Flathub 向此引擎的 Linux 系统安装 ${app.flatpak.app}；可在“安装”中查看进度。", "Installs ${app.flatpak.app} from Flathub in this engine's Linux system, in the background; follow it under Installs.")
+                    else i18n("在后台用 apt 安装 ${app.packages.joinToString()}；可在“安装”中查看进度。", "Installs ${app.packages.joinToString()} with apt in the background; follow it under Installs."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
@@ -202,7 +203,7 @@ fun AppSheet(
             Column(peek) {
                 Text(zh("Permissions"), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${backend.name} 模式能为此应用强制执行哪些权限。向上拖动可查看全部",
+                    i18n("${backend.name} 模式能为此应用强制执行哪些权限。向上拖动可查看全部", "What ${backend.name} mode can hold this app to. Drag up for all of them"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

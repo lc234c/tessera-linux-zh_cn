@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import com.daryan.tessera.container.GuestProcess
@@ -149,7 +150,7 @@ private fun SessionCard(
                         buildString {
                             append(s.statusLabel)
                             append(" · ${s.backend}")
-                            s.session.display?.let { append(" · 显示 :$it") }
+                            s.session.display?.let { append(i18n(" · 显示 :$it", " · display :$it")) }
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -175,7 +176,7 @@ private fun SessionCard(
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "缺少 ${missing.label}",
+                        i18n("缺少 ${missing.label}", "Missing ${missing.label}"),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.weight(1f),
@@ -214,7 +215,7 @@ fun SessionLogSheet(sessions: List<RunningSession>, initial: String?, onDismiss:
             )
             return@ModalBottomSheet
         }
-        val text = s.log.replace(ANSI, "").trim().ifEmpty { "${s.app.name} 没有任何输出。" }
+        val text = s.log.replace(ANSI, "").trim().ifEmpty { i18n("${s.app.name} 没有任何输出。", "${s.app.name} printed nothing.") }
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             if (sessions.size > 1) {
                 Row(
@@ -237,7 +238,7 @@ fun SessionLogSheet(sessions: List<RunningSession>, initial: String?, onDismiss:
                 }
                 FilledTonalButton(onClick = {
                     context.getSystemService(android.content.ClipboardManager::class.java)
-                        .setPrimaryClip(android.content.ClipData.newPlainText("${s.app.name} 日志", "${s.app.name}: ${s.statusLabel}\n$text"))
+                        .setPrimaryClip(android.content.ClipData.newPlainText(i18n("${s.app.name} 日志", "${s.app.name} log"), "${s.app.name}: ${s.statusLabel}\n$text"))
                 }) { Text(zh("Copy")) }
             }
             Spacer(Modifier.height(12.dp))
@@ -270,7 +271,7 @@ fun SessionLogSheet(sessions: List<RunningSession>, initial: String?, onDismiss:
             }
             if (lines.size > PREVIEW_LINES) {
                 androidx.compose.material3.TextButton(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) zh("Show less") else "显示全部 ${lines.size} 行")
+                    Text(if (expanded) zh("Show less") else i18n("显示全部 ${lines.size} 行", "Show all ${lines.size} lines"))
                 }
             }
         }

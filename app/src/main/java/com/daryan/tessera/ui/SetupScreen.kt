@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import com.daryan.tessera.container.PhantomLimit
@@ -154,8 +155,8 @@ fun SetupScreen(
                 state = if (installed) ItemState.Done else ItemState.Todo,
                 title = if (chroot) zh("Linux system (chroot)") else zh("Linux system"),
                 body = when {
-                    installed && chroot -> "${distro.label} 已就位：/data/local/linux/debian。"
-                    installed -> "${distro.label} 已安装。"
+                    installed && chroot -> i18n("${distro.label} 已就位：/data/local/linux/debian。", "${distro.label} is in place at /data/local/linux/debian.")
+                    installed -> i18n("${distro.label} 已安装。", "${distro.label} is installed.")
                     // A reinstalled Tessera is a new app to Magisk, and a frozen Magisk app (HyperOS
                     // freezes it in the background) shows no prompt: the request just times out.
                     // KernelSU and its forks never prompt: an app not in their list is refused.
@@ -163,10 +164,10 @@ fun SetupScreen(
                         zh("Root access wasn't granted, so /data/local/linux/debian couldn't be checked. ") +
                             zh("Magisk: allow Tessera when it asks; no prompt? Open Magisk first. ") +
                             zh("KernelSU, SukiSU or APatch: turn Tessera on in its Superuser list. Then ask again.")
-                    install is InstallState.Failed -> "安装失败：${install.message}"
-                    install.running -> "正在安装 ${distro.label}。你可以离开应用，它会继续进行。"
-                    chroot -> "chroot 模式还没有 ${distro.label}。它会以 root 身份安装到 /data/local/linux/debian，约需下载 ${distro.downloadMb} MB。"
-                    else -> "${distro.label} 尚未安装。约需下载 ${distro.downloadMb} MB。"
+                    install is InstallState.Failed -> i18n("安装失败：${install.message}", "Install failed: ${install.message}")
+                    install.running -> i18n("正在安装 ${distro.label}。你可以离开应用，它会继续进行。", "Installing ${distro.label}. You can leave the app; it keeps going.")
+                    chroot -> i18n("chroot 模式还没有 ${distro.label}。它会以 root 身份安装到 /data/local/linux/debian，约需下载 ${distro.downloadMb} MB。", "Chroot mode has no ${distro.label} yet. It's installed as root at /data/local/linux/debian, about ${distro.downloadMb} MB to download.")
+                    else -> i18n("${distro.label} 尚未安装。约需下载 ${distro.downloadMb} MB。", "${distro.label} isn't installed yet. About ${distro.downloadMb} MB to download.")
                 },
             ) {
                 if (chroot && status.chrootRootfs == null) {
@@ -191,7 +192,7 @@ fun SetupScreen(
             SetupItem(
                 state = if (status.su != null) ItemState.Done else ItemState.Warn,
                 title = zh("Root access (optional)"),
-                body = if (status.su != null) "找到 ${status.su}。chroot 和 Droidspaces 模式可以用内核强制执行每个权限。"
+                body = if (status.su != null) i18n("找到 ${status.su}。chroot 和 Droidspaces 模式可以用内核强制执行每个权限。", "Found ${status.su}. Chroot and Droidspaces modes can enforce every permission with the kernel.")
                 else zh("Not rooted. PRoot mode still works, but its permissions are best-effort."),
             )
         }
@@ -267,7 +268,7 @@ private fun BackupItem(
         title = zh("Back up and restore"),
         body = when {
             progress != null -> (if (progress.restoring) zh("Restoring") else zh("Backing up")) +
-                " · 已下载 ${android.text.format.Formatter.formatShortFileSize(context, progress.bytes)}。请保持 Tessera 打开。"
+                i18n(" · 已下载 ${android.text.format.Formatter.formatShortFileSize(context, progress.bytes)}。请保持 Tessera 打开。", " · ${android.text.format.Formatter.formatShortFileSize(context, progress.bytes)} so far. Keep Tessera open.")
             chroot -> zh("Saves chroot mode's whole Linux system, apps and home folder included, as one file. ") +
                 zh("Restoring needs the system removed first, and as much free space again as the backup.")
             else -> zh("Saves the whole Linux system, apps and home folder included, as one file to keep off the phone. ") +
@@ -376,7 +377,7 @@ private fun DroidspacesEngineItem(status: HostStatus) {
             status.droidspacesContainers == null -> zh("Looking for Droidspaces.")
             found == null -> zh("Couldn't find Droidspaces. Install it (github.com/ravindu644/Droidspaces-OSS), ") +
                 zh("make a Debian or Ubuntu container in it, then check again.")
-            else -> "找到于 $found。\n\n$DROIDSPACES_WARNING"
+            else -> i18n("找到于 $found。\n\n$DROIDSPACES_WARNING", "Found at $found.\n\n$DROIDSPACES_WARNING")
         },
     )
 }
@@ -403,13 +404,13 @@ private fun DroidspacesContainerItem(status: HostStatus, actions: DroidspacesAct
         body = when {
             containers.isEmpty() -> zh("Droidspaces has no containers yet. Make a Debian or Ubuntu one in the Droidspaces app, then check again.")
             picked == null -> zh("Pick the container Tessera runs apps in.")
-            !picked.supported -> "${picked.name} 是 ${picked.release?.label}。Tessera 使用 apt 安装和运行应用，并" +
+            !picked.supported -> i18n("${picked.name} 是 ${picked.release?.label}。Tessera 使用 apt 安装和运行应用，并", "${picked.name} is ${picked.release?.label}. Tessera installs and runs apps with apt and ") +
                 zh("Debian's packages, so it can only use Debian and Ubuntu containers (and their derivatives) for now.")
-            !picked.bridged -> "${picked.name} 需要先进行一次设置，Tessera 才能使用它。"
-            !picked.running -> "${picked.name} 已停止。"
-            !picked.missingTools.isNullOrEmpty() -> "${picked.name} 缺少 ${picked.missingTools.joinToString()}，而 Tessera " +
+            !picked.bridged -> i18n("${picked.name} 需要先进行一次设置，Tessera 才能使用它。", "${picked.name} needs a one-time setup before Tessera can use it.")
+            !picked.running -> i18n("${picked.name} 已停止。", "${picked.name} is stopped.")
+            !picked.missingTools.isNullOrEmpty() -> i18n("${picked.name} 缺少 ${picked.missingTools.joinToString()}，而 Tessera ", "${picked.name} lacks ${picked.missingTools.joinToString()}, which Tessera ") +
                 zh("needs to start apps in their own namespaces and as their own user.")
-            else -> "${picked.name} 正在运行。应用在其中打开，“应用”标签页会列出它拥有的应用。"
+            else -> i18n("${picked.name} 正在运行。应用在其中打开，“应用”标签页会列出它拥有的应用。", "${picked.name} is running. Apps open inside it, and the Apps tab lists what it has.")
         },
     ) {
         Column(Modifier.fillMaxWidth()) {
@@ -475,7 +476,7 @@ private fun DroidspacesContainerItem(status: HostStatus, actions: DroidspacesAct
     if (confirm && picked != null) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("设置 ${picked.name}？") },
+            title = { Text(i18n("设置 ${picked.name}？", "Set up ${picked.name}?")) },
             text = {
                 Text(
                     zh("Tessera adds two folders to this container's settings in Droidspaces, so it can start apps inside it; ") +
@@ -544,7 +545,7 @@ private fun InstallControls(
         val label = when (install) {
             InstallState.Resolving -> zh("Finding the image")
             is InstallState.Downloading ->
-                "正在下载 ${install.done / 1_000_000} / ${install.total / 1_000_000} MB"
+                i18n("正在下载 ${install.done / 1_000_000} / ${install.total / 1_000_000} MB", "Downloading ${install.done / 1_000_000} of ${install.total / 1_000_000} MB")
             InstallState.Extracting -> zh("Unpacking files")
             InstallState.Configuring -> zh("Setting up")
             else -> ""

@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.text.format.DateUtils
@@ -172,8 +173,10 @@ private fun UpdatesCard(
                 when {
                     !flathub -> zh("Linux's own programs are updated with apt, which says what it changed when it's done.")
                     updates.checking -> zh("Asking Flathub…")
-                    waiting -> "Flathub 上有新版本：${names.take(4).joinToString(", ")}" +
-                        (if (names.size > 4) " 以及另外 ${names.size - 4} 个" else "")
+                    waiting -> i18n("Flathub 上有新版本：${names.take(4).joinToString(", ")}" +
+                        (if (names.size > 4) " 以及另外 ${names.size - 4} 个" else ""),
+                        "Newer versions on Flathub: ${names.take(4).joinToString(", ")}" +
+                        (if (names.size > 4) " and ${names.size - 4} more" else ""))
                     updates.failed -> zh("Couldn't reach Flathub. Check again when you're online.")
                     updates.checkedAt == 0L -> zh("Flathub apps are checked for newer versions when you come here.")
                     else -> zh("Flathub apps are up to date, as of ") +
@@ -227,7 +230,7 @@ private fun JobCard(job: QueueJob, onCancel: (Int) -> Unit, onRetry: (Int) -> Un
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (job.action == QueueAction.INSTALL) job.title else "移除 ${job.title}",
+                        if (job.action == QueueAction.INSTALL) job.title else i18n("移除 ${job.title}", "Remove ${job.title}"),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -282,7 +285,7 @@ private fun JobLogSheet(job: QueueJob, onDismiss: () -> Unit) {
                 }
                 FilledTonalButton(onClick = {
                     context.getSystemService(android.content.ClipboardManager::class.java)
-                        .setPrimaryClip(android.content.ClipData.newPlainText("${job.title} 日志", "${job.title}: ${job.statusText()}\n$text"))
+                        .setPrimaryClip(android.content.ClipData.newPlainText(i18n("${job.title} 日志", "${job.title} log"), "${job.title}: ${job.statusText()}\n$text"))
                 }) { Text(zh("Copy")) }
             }
             if (job.state is JobState.Failed) {

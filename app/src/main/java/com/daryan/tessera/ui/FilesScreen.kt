@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.Manifest
@@ -238,7 +239,7 @@ fun FilesTopBar(
                                 .togetherWith(slideOutVertically(motion.fastSpatialSpec()) { if (up) -it else it } + fadeOut(motion.fastEffectsSpec()))
                         },
                         label = "selectedCount",
-                    ) { n -> Text("已选 $n 项") }
+                    ) { n -> Text(i18n("已选 $n 项", "$n selected")) }
                 },
                 actions = {
                     IconButton(onClick = b::selectAll) { Icon(LauncherIcons.SelectAll, zh("Select all")) }
@@ -289,7 +290,7 @@ fun FilesTopBar(
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (q.isEmpty()) {
                             Text(
-                                "搜索 ${b.dir.substringAfterLast('/').ifEmpty { "/" }}",
+                                i18n("搜索 ${b.dir.substringAfterLast('/').ifEmpty { "/" }}", "Search ${b.dir.substringAfterLast('/').ifEmpty { "/" }}"),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -445,13 +446,13 @@ fun FilesScreen(
     }
 
     val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        if (uris.isNotEmpty()) b.import(uris) { onMessage(it ?: "已从手机添加 ${uris.size} 项") }
+        if (uris.isNotEmpty()) b.import(uris) { onMessage(it ?: i18n("已从手机添加 ${uris.size} 项", "Added ${uris.size} from the phone")) }
     }
 
     val openEntry: (FileEntry) -> Unit = { e ->
         when {
             e.isDir -> b.open(e.path)
-            e.broken -> onMessage("${e.name} 指向 ${e.linkTarget}，但目标不存在")
+            e.broken -> onMessage(i18n("${e.name} 指向 ${e.linkTarget}，但目标不存在", "${e.name} points to ${e.linkTarget}, which isn't there"))
             else -> ui.opening = e
         }
     }
@@ -729,7 +730,7 @@ private fun PlacesPage(b: FileBrowser, bottom: androidx.compose.ui.unit.Dp, onOp
     val detail: (Place) -> String = { p ->
         if (p.kind == PlaceKind.USB || p.kind == PlaceKind.SD_CARD) {
             b.space(android = true, path = p.path)?.let {
-                "可用 ${Formatter.formatShortFileSize(context, it.free)} / 共 ${Formatter.formatShortFileSize(context, it.total)}"
+                i18n("可用 ${Formatter.formatShortFileSize(context, it.free)} / 共 ${Formatter.formatShortFileSize(context, it.total)}", "${Formatter.formatShortFileSize(context, it.free)} free of ${Formatter.formatShortFileSize(context, it.total)}")
             } ?: p.path
         } else prettyPath(p.path)
     }
@@ -807,7 +808,7 @@ private fun SpaceCard(title: String, space: com.daryan.tessera.files.Space?, ico
                 LinearProgressIndicator(progress = { used }, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "可用 ${Formatter.formatShortFileSize(context, space.free)} / 共 ${Formatter.formatShortFileSize(context, space.total)}",
+                    i18n("可用 ${Formatter.formatShortFileSize(context, space.free)} / 共 ${Formatter.formatShortFileSize(context, space.total)}", "${Formatter.formatShortFileSize(context, space.free)} free of ${Formatter.formatShortFileSize(context, space.total)}"),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -1088,9 +1089,9 @@ private fun fileIcon(e: FileEntry): ImageVector = when {
 private fun details(context: Context, e: FileEntry): String {
     val date = DateUtils.getRelativeTimeSpanString(e.modified, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE)
     return when {
-        e.broken -> "失效链接，指向 ${e.linkTarget}"
-        e.isLink -> "链接到 ${e.linkTarget}"
-        e.isDir -> "文件夹 · $date"
+        e.broken -> i18n("失效链接，指向 ${e.linkTarget}", "Broken link to ${e.linkTarget}")
+        e.isLink -> i18n("链接到 ${e.linkTarget}", "Link to ${e.linkTarget}")
+        e.isDir -> i18n("文件夹 · $date", "Folder · $date")
         else -> "${Formatter.formatShortFileSize(context, e.size)} · $date"
     }
 }
@@ -1161,7 +1162,7 @@ fun FilesDialogs(b: FileBrowser, ui: FilesUi, onMessage: (String) -> Unit) {
         is FilesDialog.Delete -> AlertDialog(
             onDismissRequest = close,
             icon = { Icon(Icons.Rounded.Delete, null) },
-            title = { Text(if (d.entries.size == 1) "删除 ${d.entries[0].name}？" else "删除 ${d.entries.size} 个项目？") },
+            title = { Text(if (d.entries.size == 1) i18n("删除 ${d.entries[0].name}？", "Delete ${d.entries[0].name}?") else i18n("删除 ${d.entries.size} 个项目？", "Delete ${d.entries.size} items?")) },
             text = {
                 Text(
                     if (d.entries.any { it.isDir }) zh("Folders go with everything in them. This can't be undone.")
@@ -1306,13 +1307,13 @@ private fun PropertiesDialog(b: FileBrowser, entry: FileEntry, onDismiss: () -> 
                 Prop(
                     zh("Size"),
                     when {
-                        !entry.isDir -> "${Formatter.formatFileSize(context, entry.size)}（${"%,d".format(entry.size)} 字节）"
+                        !entry.isDir -> i18n("${Formatter.formatFileSize(context, entry.size)}（${"%,d".format(entry.size)} 字节）", "${Formatter.formatFileSize(context, entry.size)} (${"%,d".format(entry.size)} bytes)")
                         usage == null -> zh("Counting…")
-                        else -> "${Formatter.formatFileSize(context, usage!!.bytes)} · ${usage!!.files} 个文件，${usage!!.folders} 个文件夹"
+                        else -> i18n("${Formatter.formatFileSize(context, usage!!.bytes)} · ${usage!!.files} 个文件，${usage!!.folders} 个文件夹", "${Formatter.formatFileSize(context, usage!!.bytes)} · ${usage!!.files} files, ${usage!!.folders} folders")
                     },
                 )
                 Prop(zh("Modified"), DateUtils.formatDateTime(context, entry.modified, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR))
-                if (entry.owner.isNotEmpty()) Prop(zh("Owner"), "${entry.owner} · 组 ${entry.group}")
+                if (entry.owner.isNotEmpty()) Prop(zh("Owner"), i18n("${entry.owner} · 组 ${entry.group}", "${entry.owner} · group ${entry.group}"))
                 Spacer(Modifier.height(12.dp))
                 Text(zh("Permissions"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 if (GuestFiles.onAndroid(entry.path)) {

@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalLayoutApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.graphics.Bitmap
@@ -152,7 +153,7 @@ private fun TargetContent(widget: HomeWidget, target: PermissionManifest?) {
 private fun RunningContent(running: List<RunningSession>, editing: Boolean, onShow: (RunningSession) -> Unit) {
     val open = running.filter { it.running }
     Text(
-        if (open.isEmpty()) zh("Nothing's running") else "${open.size} 个运行中",
+        if (open.isEmpty()) zh("Nothing's running") else i18n("${open.size} 个运行中", "${open.size} running"),
         style = MaterialTheme.typography.titleSmall,
     )
     Spacer(Modifier.height(8.dp))
@@ -312,7 +313,7 @@ fun WidgetsSheet(
                     FilledTonalButton(
                         onClick = { onAddHere(chosen, target); onDismiss() },
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text("添加到“$tab”", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    ) { Text(i18n("添加到“$tab”", "Add to “$tab”"), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     Spacer(Modifier.height(8.dp))
                     FilledTonalButton(
                         onClick = { if (PhoneWidgets.pin(context, chosen, target)) onDismiss() },

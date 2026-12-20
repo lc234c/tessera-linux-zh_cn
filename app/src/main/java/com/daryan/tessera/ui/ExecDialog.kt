@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.layout.Arrangement
@@ -46,7 +47,7 @@ fun ExecDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("$appName 的命令") },
+        title = { Text(i18n("$appName 的命令", "Command for $appName")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
@@ -72,7 +73,7 @@ fun ExecDialog(
                 )
                 if (changed) {
                     Text(
-                        "应用请求：$defaultLine",
+                        i18n("应用请求：$defaultLine", "The app asks for: $defaultLine"),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

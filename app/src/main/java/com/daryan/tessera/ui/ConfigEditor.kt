@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.background
@@ -62,7 +63,7 @@ fun ConfigEditor(
     store: ConfigStore,
     engine: String,
     onClose: () -> Unit,
-    savedMessage: String = "已保存。原始文件保留为 ${file.path.substringAfterLast('/')}.bak-launcher",
+    savedMessage: String = i18n("已保存。原始文件保留为 ${file.path.substringAfterLast('/')}.bak-launcher", "Saved. The original is kept as ${file.path.substringAfterLast('/')}.bak-launcher"),
 ) {
     var original by remember(file) { mutableStateOf<String?>(null) }
     var text by remember(file) { mutableStateOf("") }
@@ -122,7 +123,7 @@ fun ConfigEditor(
                                         original = saved
                                         snackbar.showSnackbar(savedMessage)
                                     }
-                                    .onFailure { snackbar.showSnackbar("无法保存：${it.message}") }
+                                    .onFailure { snackbar.showSnackbar(i18n("无法保存：${it.message}", "Couldn't save: ${it.message}")) }
                                 saving = false
                             }
                         },
@@ -136,7 +137,7 @@ fun ConfigEditor(
             when {
                 !loaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
                 error != null -> Text(
-                    "无法打开 ${file.path}：$error",
+                    i18n("无法打开 ${file.path}：$error", "Couldn't open ${file.path}: $error"),
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(24.dp),
                 )
@@ -153,7 +154,7 @@ fun ConfigEditor(
                 }
                 else -> {
                     Text(
-                        if (original == null) "${file.hint}。此文件尚不存在；保存时会创建。"
+                        if (original == null) i18n("${file.hint}。此文件尚不存在；保存时会创建。", "${file.hint}. This file doesn't exist yet; saving creates it.")
                         else file.hint,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -187,7 +188,7 @@ fun ConfigEditor(
         AlertDialog(
             onDismissRequest = { confirmDiscard = false },
             title = { Text(zh("Discard changes?")) },
-            text = { Text("你对 ${file.title} 的修改尚未保存。") },
+            text = { Text(i18n("你对 ${file.title} 的修改尚未保存。", "Your edits to ${file.title} haven't been saved.")) },
             confirmButton = { TextButton(onClick = { confirmDiscard = false; onClose() }) { Text(zh("Discard")) } },
             dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text(zh("Keep editing")) } },
         )

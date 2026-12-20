@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.content.ClipData
@@ -203,7 +204,7 @@ fun SettingsScreen(
                     action = { androidx.compose.material3.Switch(checked = lowPower, onCheckedChange = onLowPower) },
                 )
                 customTabs.forEach { tab ->
-                    Row(LauncherIcons.Apps, "标签页：${tab.name}", "${tab.appIds.size} 个应用", action = {
+                    Row(LauncherIcons.Apps, i18n("标签页：${tab.name}", "Tab: ${tab.name}"), i18n("${tab.appIds.size} 个应用", "${tab.appIds.size} apps"), action = {
                         IconButton(onClick = { onRemoveTab(tab.name) }) { Icon(Icons.Rounded.Delete, zh("Remove tab")) }
                     })
                 }
@@ -211,13 +212,13 @@ fun SettingsScreen(
             }
 
             Group(zh("Store and installs")) {
-                Row(LauncherIcons.Store, zh("Installs"), if (activeInstalls == 0) zh("Nothing installing. Tap for what was installed and removed") else "${activeInstalls} 个正在安装或等待", onClick = onOpenQueue)
+                Row(LauncherIcons.Store, zh("Installs"), if (activeInstalls == 0) zh("Nothing installing. Tap for what was installed and removed") else i18n("${activeInstalls} 个正在安装或等待", "$activeInstalls installing or waiting"), onClick = onOpenQueue)
                 Row(
                     LauncherIcons.Store, zh("Debian's app list"),
                     when (catalog) {
-                        is CatalogState.Ready -> "${catalog.apps.size} 个应用 · 更新于 ${DateUtils.getRelativeTimeSpanString(catalog.updated)}"
+                        is CatalogState.Ready -> i18n("${catalog.apps.size} 个应用 · 更新于 ${DateUtils.getRelativeTimeSpanString(catalog.updated)}", "${catalog.apps.size} apps · updated ${DateUtils.getRelativeTimeSpanString(catalog.updated)}")
                         is CatalogState.Loading -> catalog.step
-                        is CatalogState.Failed -> "无法加载：${catalog.message}"
+                        is CatalogState.Failed -> i18n("无法加载：${catalog.message}", "Couldn't load: ${catalog.message}")
                         CatalogState.Empty -> zh("Not downloaded yet (about 20 MB)")
                     },
                     action = { IconButton(onClick = onRefreshCatalog) { Icon(Icons.Rounded.Refresh, zh("Refresh the list")) } },
@@ -232,7 +233,7 @@ fun SettingsScreen(
 
             Group(zh("Linux system")) {
                 Row(
-                    LauncherIcons.Terminal, zh("Running apps"), if (runningSessions == 0) zh("Nothing running") else "${runningSessions} 个正在运行",
+                    LauncherIcons.Terminal, zh("Running apps"), if (runningSessions == 0) zh("Nothing running") else i18n("${runningSessions} 个正在运行", "$runningSessions running"),
                     action = if (runningSessions > 0) ({ TextButton(onClick = onStopAll) { Text(zh("Stop all")) } }) else null,
                 )
                 // Eight rows few people need: folded away until asked for.
@@ -251,13 +252,13 @@ fun SettingsScreen(
                 val release = updates.available
                 Row(
                     Icons.Rounded.Refresh,
-                    if (release != null) "Tessera ${release.version} 已发布" else zh("Updates"),
+                    if (release != null) i18n("Tessera ${release.version} 已发布", "Tessera ${release.version} is out") else zh("Updates"),
                     when {
                         updates.checking -> zh("Checking…")
-                        release != null -> "你当前是 $currentVersion。点击查看新内容并获取"
-                        updates.error != null -> "无法检查：${updates.error}。点击重试"
-                        updates.checkedAt > 0 -> "$currentVersion 已是最新 · 检查于 ${DateUtils.getRelativeTimeSpanString(updates.checkedAt)}。点击立即检查"
-                        else -> "你当前是 $currentVersion。点击立即检查"
+                        release != null -> i18n("你当前是 $currentVersion。点击查看新内容并获取", "You have $currentVersion. Tap to see what's new and get it")
+                        updates.error != null -> i18n("无法检查：${updates.error}。点击重试", "Couldn't check: ${updates.error}. Tap to try again")
+                        updates.checkedAt > 0 -> i18n("$currentVersion 已是最新 · 检查于 ${DateUtils.getRelativeTimeSpanString(updates.checkedAt)}。点击立即检查", "$currentVersion is the latest · checked ${DateUtils.getRelativeTimeSpanString(updates.checkedAt)}. Tap to check now")
+                        else -> i18n("你当前是 $currentVersion。点击立即检查", "You have $currentVersion. Tap to check now")
                     },
                     onClick = if (release != null) onOpenUpdate else onCheckUpdates,
                 )

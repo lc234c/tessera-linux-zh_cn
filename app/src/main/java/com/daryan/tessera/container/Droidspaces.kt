@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.container
+import com.daryan.tessera.i18n
 
 import java.util.concurrent.TimeUnit
 
@@ -177,7 +178,7 @@ class DroidspacesHost(private val su: String) {
      * is restarted when [restart] says so (its apps end). Everything else in the config stays.
      */
     fun prepare(binary: String, name: String, needed: List<DroidspacesBind>, restart: Boolean): Result {
-        if (!Droidspaces.validName(name)) return Result(false, "容器名称不可用")
+        if (!Droidspaces.validName(name)) return Result(false, i18n("容器名称不可用", "Unusable container name"))
         val file = shellQuote("${Droidspaces.CONTAINERS}/$name/container.config")
         val current = suRun("if [ -f $file ]; then cat $file; else exit 3; fi", 15)
         if (current == null || current.code != 0) {
@@ -192,11 +193,11 @@ class DroidspacesHost(private val su: String) {
 
     /** Runs [command] on the container with its output in a file, not on our pipe: a container that boots from it must not hold the pipe open. */
     private fun control(binary: String, name: String, command: String, seconds: Long): Result {
-        if (!Droidspaces.validName(name)) return Result(false, "容器名称不可用")
+        if (!Droidspaces.validName(name)) return Result(false, i18n("容器名称不可用", "Unusable container name"))
         val script = "f=\$(mktemp 2>/dev/null || echo /data/local/tmp/tessera-ds.\$\$); " +
             "${shellQuote(binary)} --name=${shellQuote(name)} $command >\"\$f\" 2>&1 </dev/null; c=\$?; " +
             "cat \"\$f\"; rm -f \"\$f\"; exit \$c"
-        val r = suRun(script, seconds) ?: return Result(false, "Droidspaces 未及时响应")
+        val r = suRun(script, seconds) ?: return Result(false, i18n("Droidspaces 未及时响应", "Droidspaces didn't answer in time"))
         return Result(r.code == 0, r.text.trim())
     }
 

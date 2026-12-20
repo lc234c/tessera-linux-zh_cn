@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.layout.Arrangement
@@ -56,7 +57,7 @@ fun GraphicsFixesDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("$appName 的外观与图形") },
+        title = { Text(i18n("$appName 的外观与图形", "Look and graphics for $appName")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (themed != null) {

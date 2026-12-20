@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.content.Intent
@@ -99,7 +100,7 @@ fun AboutScreen(onClose: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             Text("Tessera", style = MaterialTheme.typography.headlineMedium)
             if (version.isNotEmpty()) {
-                Text("版本 $version", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(i18n("版本 $version", "Version $version"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(8.dp))
             Text(

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.layout.Column
@@ -31,10 +32,10 @@ fun UpdateDialog(release: Release, current: String, onGet: () -> Unit, onLater: 
     AlertDialog(
         onDismissRequest = onLater,
         icon = { Icon(Icons.Rounded.Refresh, null) },
-        title = { Text("Tessera ${release.version} 已发布") },
+        title = { Text(i18n("Tessera ${release.version} 已发布", "Tessera ${release.version} is out")) },
         text = {
             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
-                Text("你当前是 $current。请到获取此应用的来源获取新版本：其发布页有 APK，Obtainium 或 F-Droid 也会提供。")
+                Text(i18n("你当前是 $current。请到获取此应用的来源获取新版本：其发布页有 APK，Obtainium 或 F-Droid 也会提供。", "You have $current. Get the new version where you got this one: its release page has the APK, and Obtainium or F-Droid will offer it too."))
                 val notes = releaseNotes(release.notes)
                 if (notes.isNotEmpty()) {
                     Text(zh("What's new"), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))

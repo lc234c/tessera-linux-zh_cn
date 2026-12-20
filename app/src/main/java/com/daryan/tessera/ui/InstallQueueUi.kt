@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -60,7 +61,7 @@ fun QueueJob.statusText(): String = when (val s = state) {
         s.progress?.let { append(" · ${(it * 100).toInt()}%") }
     }
     JobState.Done -> if (action == QueueAction.INSTALL) zh("Installed") else zh("Removed")
-    is JobState.Failed -> "失败：${s.message}"
+    is JobState.Failed -> i18n("失败：${s.message}", "Failed: ${s.message}")
 }
 
 internal fun QueueJob.verb() = if (action == QueueAction.INSTALL) zh("Installing") else zh("Removing")

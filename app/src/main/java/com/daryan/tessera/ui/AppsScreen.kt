@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.os.SystemClock
@@ -310,7 +311,7 @@ fun AppsSearchBar(
             textFieldState = query,
             searchBarState = state,
             onSearch = { results.firstOrNull()?.let(open) },
-            placeholder = { Text(if (count == 1) zh("Search 1 app") else "搜索 $count 个应用") },
+            placeholder = { Text(if (count == 1) zh("Search 1 app") else i18n("搜索 $count 个应用", "Search $count apps")) },
             leadingIcon = {
                 if (expanded) {
                     IconButton(onClick = { scope.launch { state.animateToCollapsed() } }) {
@@ -396,7 +397,7 @@ private fun TabsPager(
             Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures(onLongPress = onHeld) }) {
                 EmptyState(
                     title = zh("Nothing here yet"),
-                    body = if (tab.custom) "打开一个应用并将其添加到“${tab.title}”。" else zh("No apps in this category."),
+                    body = if (tab.custom) i18n("打开一个应用并将其添加到“${tab.title}”。", "Open an app and add it to “${tab.title}”.") else zh("No apps in this category."),
                     padding = padding,
                 )
             }

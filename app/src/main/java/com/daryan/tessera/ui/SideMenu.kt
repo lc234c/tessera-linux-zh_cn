@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.layout.Column
@@ -73,7 +74,7 @@ fun SideMenu(status: MenuStatus, actions: MenuActions) {
             Header(status)
 
             status.update?.let { version ->
-                Item("Tessera $version 已发布", zh("See what's new and get it"), LauncherIcons.History, onClick = actions.update)
+                Item(i18n("Tessera $version 已发布", "Tessera $version is out"), zh("See what's new and get it"), LauncherIcons.History, onClick = actions.update)
             }
 
             Heading(zh("Open"))
@@ -86,7 +87,7 @@ fun SideMenu(status: MenuStatus, actions: MenuActions) {
             Item(zh("Install from a file"), zh("A .deb, a .flatpak or an AppImage you downloaded"), Icons.Rounded.Add, enabled = status.blocker == null, onClick = actions.installFile)
             Item(
                 zh("Installs"),
-                if (status.activeInstalls > 0) "当前有 ${status.activeInstalls} 个任务" else zh("What was installed and removed, with its output"),
+                if (status.activeInstalls > 0) i18n("当前有 ${status.activeInstalls} 个任务", "${status.activeInstalls} going now") else zh("What was installed and removed, with its output"),
                 LauncherIcons.History,
                 badge = status.activeInstalls.takeIf { it > 0 },
                 onClick = actions.installs,
@@ -119,7 +120,7 @@ private fun Header(status: MenuStatus) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Fact(status.mode.label)
                 Spacer(Modifier.width(16.dp))
-                Fact(if (status.running == 0) zh("Nothing running") else "${status.running} 个运行中")
+                Fact(if (status.running == 0) zh("Nothing running") else i18n("${status.running} 个运行中", "${status.running} running"))
             }
         }
     }

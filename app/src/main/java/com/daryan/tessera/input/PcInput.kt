@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.input
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.bluetooth.BluetoothDevice
@@ -147,7 +148,7 @@ class PcInput(private val context: Context, private val su: String?) {
                     // A phone answers only devices it knows; to be found and paired it has to be
                     // made discoverable, which only the user can allow.
                     wantsDiscoverable = true
-                    status = "在电脑上添加蓝牙设备并选择“${bt.phoneName}”，或在下方连接到电脑。"
+                    status = i18n("在电脑上添加蓝牙设备并选择“${bt.phoneName}”，或在下方连接到电脑。", "On the PC, add a Bluetooth device and pick “${bt.phoneName}”, or connect to a PC below.")
                 }
             },
             onHostChanged = { device ->
@@ -156,7 +157,7 @@ class PcInput(private val context: Context, private val su: String?) {
                     status = if (device == null) {
                         zh("Waiting for a PC to connect.")
                     } else {
-                        "已连接到 ${device.name ?: "电脑"}。"
+                        i18n("已连接到 ${device.name ?: "电脑"}。", "Connected to ${device.name ?: "PC"}.")
                     }
                 }
             },
@@ -171,7 +172,7 @@ class PcInput(private val context: Context, private val su: String?) {
         // Some phones accept the request and then never answer it.
         main.postDelayed({
             if (link == PcLink.OFF && status == REGISTERING) {
-                status = "Android 没有响应：此手机可能不支持作为蓝牙键盘。"
+                status = i18n("Android 没有响应：此手机可能不支持作为蓝牙键盘。", "Android didn't answer: this phone may not offer being a Bluetooth keyboard.")
             }
         }, 8000)
     }
@@ -179,13 +180,13 @@ class PcInput(private val context: Context, private val su: String?) {
     /** Asks a PC this phone is paired with to take it as its mouse and keyboard. */
     fun connect(device: BluetoothDevice) {
         val bt = sink as? BtHidSink ?: return
-        status = "正在连接到 ${runCatching { device.name }.getOrNull() ?: "电脑"}…"
+        status = i18n("正在连接到 ${runCatching { device.name }.getOrNull() ?: "电脑"}…", "Connecting to ${runCatching { device.name }.getOrNull() ?: "PC"}…")
         bt.connectTo(device)
     }
 
     /** Says the phone stayed hidden, after the user declined to make it discoverable. */
     fun stayedHidden() {
-        status = "手机保持不可见，新电脑无法找到它。请在下方连接到已配对的电脑，或将其设为可见。"
+        status = i18n("手机保持不可见，新电脑无法找到它。请在下方连接到已配对的电脑，或将其设为可见。", "The phone stays hidden, so new PCs can't find it. Connect to a paired PC below, or make it visible.")
     }
 
     /** Says something in the status line without changing what is connected. */

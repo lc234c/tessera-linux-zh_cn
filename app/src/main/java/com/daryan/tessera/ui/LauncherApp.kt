@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.Manifest
@@ -255,7 +256,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
     // Once what an app was missing is installed: open it again from here.
     LaunchedEffect(Unit) {
         vm.reopen.collect { app ->
-            val r = snackbar.showSnackbar("${app.name} 已补齐所缺内容", actionLabel = zh("Open"), duration = SnackbarDuration.Long)
+            val r = snackbar.showSnackbar(i18n("${app.name} 已补齐所缺内容", "${app.name} has what it was missing now"), actionLabel = zh("Open"), duration = SnackbarDuration.Long)
             if (r == SnackbarResult.ActionPerformed) startApp(app)
         }
     }
@@ -313,7 +314,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
     val blocker = vm.blocker(status, mode)
     val installMissing: (PermissionManifest, com.daryan.tessera.store.Missing) -> Unit = { app, missing ->
         val ok = vm.installMissing(app, missing)
-        scope.launch { snackbar.showSnackbar(if (ok) "正在查找 ${missing.label}；可在“安装”中查看进度" else blocker ?: zh("Linux isn't ready yet")) }
+        scope.launch { snackbar.showSnackbar(if (ok) i18n("正在查找 ${missing.label}；可在“安装”中查看进度", "Looking for ${missing.label}; follow it under Installs") else blocker ?: zh("Linux isn't ready yet")) }
     }
     val running = sessions.count { it.exitCode == null }
     val config = LocalConfiguration.current
@@ -424,11 +425,11 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
                 val subtitle = @Composable {
                     Text(
                         when (destination) {
-                            Destination.Apps -> "${mode.label} · ${apps.size} 个应用"
+                            Destination.Apps -> i18n("${mode.label} · ${apps.size} 个应用", "${mode.label} · ${apps.size} apps")
                             Destination.Files -> ""
                             Destination.Store -> ((if (storeSource == StoreSource.FLATHUB) flathubCatalog else catalog) as? CatalogState.Ready)
-                                ?.let { "来自 ${storeSource.label} 的 ${it.apps.size} 个应用" } ?: "来自 ${storeSource.label} 的应用"
-                            Destination.Sessions -> if (running == 0) zh("Nothing running") else "${running} 个运行中"
+                                ?.let { i18n("来自 ${storeSource.label} 的 ${it.apps.size} 个应用", "${it.apps.size} apps from ${storeSource.label}") } ?: i18n("来自 ${storeSource.label} 的应用", "Apps from ${storeSource.label}")
+                            Destination.Sessions -> if (running == 0) zh("Nothing running") else i18n("${running} 个运行中", "$running running")
                             Destination.Setup -> blocker ?: zh("Ready to launch apps")
                         },
                     )
@@ -550,14 +551,14 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
                             // Just the icon: the packages it needed may serve other things.
                             vm.deleteShortcut(app)
                             scope.launch {
-                                val undo = snackbar.showSnackbar("已删除 ${app.name}", actionLabel = zh("Undo"), duration = SnackbarDuration.Short)
+                                val undo = snackbar.showSnackbar(i18n("已删除 ${app.name}", "Deleted ${app.name}"), actionLabel = zh("Undo"), duration = SnackbarDuration.Short)
                                 if (undo == SnackbarResult.ActionPerformed) vm.saveShortcut(shortcut)
                             }
                         // Flathub apps have no Debian packages, and were turned away here as part of the system.
                         } else if (app.packages.isEmpty() && app.flatpak == null && !SystemApps.isSystemApp(app) &&
                             !com.daryan.tessera.container.AppImages.isAppImage(app)
                         ) {
-                            scope.launch { snackbar.showSnackbar("${app.name} 属于 Linux 系统，无法卸载") }
+                            scope.launch { snackbar.showSnackbar(i18n("${app.name} 属于 Linux 系统，无法卸载", "${app.name} is part of the Linux system and can't be uninstalled")) }
                         } else {
                             uninstallApp = app
                         }
@@ -575,7 +576,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
                     onHide = { app ->
                         vm.homeLayout.setHidden(app.id, true)
                         scope.launch {
-                            val undo = snackbar.showSnackbar("${app.name} 已隐藏", actionLabel = zh("Undo"), duration = SnackbarDuration.Short)
+                            val undo = snackbar.showSnackbar(i18n("${app.name} 已隐藏", "${app.name} is hidden"), actionLabel = zh("Undo"), duration = SnackbarDuration.Short)
                             if (undo == SnackbarResult.ActionPerformed) vm.homeLayout.setHidden(app.id, false)
                         }
                     },
@@ -745,8 +746,8 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
                     openStoreApp = null
                     scope.launch {
                         snackbar.showSnackbar(
-                            if (first) "${app.name} 已加入安装队列。第一个 Flathub 应用会一并下载运行时，因此耗时更长"
-                            else "${app.name} 已加入安装队列",
+                            if (first) i18n("${app.name} 已加入安装队列。第一个 Flathub 应用会一并下载运行时，因此耗时更长", "${app.name} added to installs. The first Flathub app brings its runtimes too, so it takes longer")
+                            else i18n("${app.name} 已加入安装队列", "${app.name} added to installs"),
                         )
                     }
                 }
@@ -755,7 +756,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
             onUninstall = {
                 if (vm.storeUninstall(app)) {
                     openStoreApp = null
-                    scope.launch { snackbar.showSnackbar("正在移除 ${app.name}") }
+                    scope.launch { snackbar.showSnackbar(i18n("正在移除 ${app.name}", "Removing ${app.name}")) }
                 }
             },
             onDismiss = { openStoreApp = null },
@@ -814,10 +815,10 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
         AlertDialog(
             onDismissRequest = vm::dismissMissingPrompt,
             icon = { AppGlyph(prompt.app, 28.dp, MaterialTheme.colorScheme.onSurface) },
-            title = { Text("${prompt.app.name} 需要 ${prompt.missing.label}") },
+            title = { Text(i18n("${prompt.app.name} 需要 ${prompt.missing.label}", "${prompt.app.name} needs ${prompt.missing.label}")) },
             text = {
                 Text(
-                    "它停止了，因为 Linux 中没有 ${prompt.missing.label}。Tessera 可以查找哪个 Debian 软件包" +
+                    i18n("它停止了，因为 Linux 中没有 ${prompt.missing.label}。Tessera 可以查找哪个 Debian 软件包", "It stopped because Linux doesn't have ${prompt.missing.label}. Tessera can look up which Debian package ") +
                         zh("has it and install it, in the background under Installs. The first time, that downloads Debian's ") +
                         zh("lists of every package's files, a few tens of MB."),
                 )
@@ -833,10 +834,11 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
         AlertDialog(
             onDismissRequest = { uninstallApp = null },
             icon = { AppGlyph(app, 28.dp, MaterialTheme.colorScheme.onSurface) },
-            title = { Text("卸载 ${app.name}？") },
+            title = { Text(i18n("卸载 ${app.name}？", "Uninstall ${app.name}?")) },
             text = {
                 Text(
-                    "从 Linux 移除 ${app.flatpak?.let { "${it.app} 及其独占使用的运行时" } ?: com.daryan.tessera.container.AppImages.dirOf(app)?.let { "已解压的 AppImage（$it）" } ?: app.packages.joinToString()}。" +
+                    i18n("从 Linux 移除 ${app.flatpak?.let { "${it.app} 及其独占使用的运行时" } ?: com.daryan.tessera.container.AppImages.dirOf(app)?.let { "已解压的 AppImage（$it）" } ?: app.packages.joinToString()}。",
+                        "Removes ${app.flatpak?.let { "${it.app} and the runtimes only it used" } ?: com.daryan.tessera.container.AppImages.dirOf(app)?.let { "the unpacked AppImage ($it)" } ?: app.packages.joinToString()} from Linux. ") +
                         zh("Its settings in your home folder stay, in case you install it again."),
                 )
             },
@@ -846,13 +848,13 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
                         // Its package is looked up from dpkg first.
                         scope.launch {
                             val queued = vm.uninstallSystemApp(app)
-                            snackbar.showSnackbar(if (queued) "正在移除 ${app.name}" else "无法判断 ${app.name} 来自哪个软件包")
+                            snackbar.showSnackbar(if (queued) i18n("正在移除 ${app.name}", "Removing ${app.name}") else i18n("无法判断 ${app.name} 来自哪个软件包", "Couldn't tell which package ${app.name} came from"))
                         }
                         uninstallApp = null
                         return@TextButton
                     } else vm.uninstall(app)
                     uninstallApp = null
-                    scope.launch { snackbar.showSnackbar(if (ok) "正在移除 ${app.name}" else zh("Install Linux first")) }
+                    scope.launch { snackbar.showSnackbar(if (ok) i18n("正在移除 ${app.name}", "Removing ${app.name}") else zh("Install Linux first")) }
                 }) { Text(zh("Uninstall")) }
             },
             dismissButton = { TextButton(onClick = { uninstallApp = null }) { Text(zh("Cancel")) } },
@@ -960,7 +962,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
     alreadyOpen?.let { open ->
         AlertDialog(
             onDismissRequest = { alreadyOpen = null },
-            title = { Text("${open.app.name} 已处于打开状态") },
+            title = { Text(i18n("${open.app.name} 已处于打开状态", "${open.app.name} is already open")) },
             text = { Text(zh("Close it and open this instead? Unsaved work in it will be lost. Some apps can run a second copy, but others, like Firefox, can't.")) },
             confirmButton = {
                 TextButton(onClick = {
@@ -1066,7 +1068,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
             onInstall = {
                 if (vm.install(app)) {
                     openApp = null
-                    scope.launch { snackbar.showSnackbar("${app.name} 已加入安装队列") }
+                    scope.launch { snackbar.showSnackbar(i18n("${app.name} 已加入安装队列", "${app.name} added to installs")) }
                 }
             },
             // Only if it's still this app's sheet that's open.
@@ -1079,7 +1081,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
             extras = if (app.desktop) ({ DesktopSheetNotes(running = sessions.any { it.app.id == app.id && it.running }) }) else null,
             updateAvailable = flatpakId?.let { id -> if (appUpdates.checking) null else id in appUpdates.flathub } ?: false,
             updating = flatpakId != null && queue.any { it.active && vm.flathubJobKey(flatpakId) in it.packages },
-            onUpdate = { if (vm.updateFlathubApp(app)) scope.launch { snackbar.showSnackbar("${app.name} 更新已加入安装队列") } },
+            onUpdate = { if (vm.updateFlathubApp(app)) scope.launch { snackbar.showSnackbar(i18n("${app.name} 更新已加入安装队列", "${app.name} update added to installs")) } },
         )
     } }
 
@@ -1110,7 +1112,7 @@ fun LauncherApp(vm: LauncherViewModel = viewModel()) {
     removingTab?.let { tab ->
         AlertDialog(
             onDismissRequest = { removingTab = null },
-            title = { Text("移除“$tab”？") },
+            title = { Text(i18n("移除“$tab”？", "Remove “$tab”?")) },
             text = { Text(zh("The apps stay installed; only the tab goes away.")) },
             confirmButton = {
                 TextButton(onClick = {

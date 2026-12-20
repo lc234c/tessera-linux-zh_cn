@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalLayoutApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.layout.Arrangement
@@ -174,7 +175,7 @@ fun PermissionEditor(
     }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
         Text(
-            "更改将在下次打开 ${app.name} 时生效。",
+            i18n("更改将在下次打开 ${app.name} 时生效。", "Changes apply the next time ${app.name} opens."),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),

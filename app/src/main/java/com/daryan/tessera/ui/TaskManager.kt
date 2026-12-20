@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.app.ActivityManager
@@ -124,14 +125,14 @@ fun TaskSummary(processes: List<GuestProcess>?, running: Int, onCloseAll: () -> 
                 // CPU against every core, memory against the whole phone's.
                 val cpuShare by animateFloatAsState((load.cpu / (cores * 100f)).coerceIn(0f, 1f), motion.defaultEffectsSpec(), label = "cpu")
                 val memShare by animateFloatAsState(if (total > 0) (load.memory.toFloat() / total).coerceIn(0f, 1f) else 0f, motion.defaultEffectsSpec(), label = "mem")
-                Meter("CPU", "单核 ${"%.0f".format(load.cpu)}% · 共 $cores 核", cpuShare)
+                Meter("CPU", i18n("单核 ${"%.0f".format(load.cpu)}% · 共 $cores 核", "${"%.0f".format(load.cpu)}% of one core · $cores cores"), cpuShare)
                 Spacer(Modifier.height(12.dp))
-                Meter(zh("Memory"), "已用 ${Formatter.formatShortFileSize(context, load.memory)} / 共 ${Formatter.formatShortFileSize(context, total)}", memShare)
+                Meter(zh("Memory"), i18n("已用 ${Formatter.formatShortFileSize(context, load.memory)} / 共 ${Formatter.formatShortFileSize(context, total)}", "${Formatter.formatShortFileSize(context, load.memory)} of ${Formatter.formatShortFileSize(context, total)}"), memShare)
             }
             if (gpu != null) {
                 Spacer(Modifier.height(12.dp))
                 val gpuShare by animateFloatAsState(gpu, motion.defaultEffectsSpec(), label = "gpu")
-                Meter("GPU", "${"%.0f".format(gpu * 100)}% 占用 · 整机", gpuShare)
+                Meter("GPU", i18n("${"%.0f".format(gpu * 100)}% 占用 · 整机", "${"%.0f".format(gpu * 100)}% busy · the whole phone"), gpuShare)
             }
         }
     }
@@ -163,9 +164,9 @@ fun SessionMeters(processes: List<GuestProcess>, gpu: Boolean) {
     val load = Load.of(processes)
     val cpuShare by animateFloatAsState((load.cpu / (cores * 100f)).coerceIn(0f, 1f), motion.defaultEffectsSpec(), label = "cpu")
     val memShare by animateFloatAsState(if (total > 0) (load.memory.toFloat() / total).coerceIn(0f, 1f) else 0f, motion.defaultEffectsSpec(), label = "mem")
-    Meter("CPU", "单核 ${"%.0f".format(load.cpu)}% · 共 $cores 核", cpuShare)
+    Meter("CPU", i18n("单核 ${"%.0f".format(load.cpu)}% · 共 $cores 核", "${"%.0f".format(load.cpu)}% of one core · $cores cores"), cpuShare)
     Spacer(Modifier.height(12.dp))
-    Meter("RAM", "已用 ${Formatter.formatShortFileSize(context, load.memory)} / 共 ${Formatter.formatShortFileSize(context, total)}", memShare)
+    Meter("RAM", i18n("已用 ${Formatter.formatShortFileSize(context, load.memory)} / 共 ${Formatter.formatShortFileSize(context, total)}", "${Formatter.formatShortFileSize(context, load.memory)} of ${Formatter.formatShortFileSize(context, total)}"), memShare)
     if (gpu) {
         Spacer(Modifier.height(8.dp))
         Text(
@@ -227,10 +228,11 @@ fun SessionLoad(processes: List<GuestProcess>, onEndProcess: (GuestProcess) -> U
     ending?.let { p ->
         AlertDialog(
             onDismissRequest = { ending = null },
-            title = { Text("结束 ${p.name}？") },
+            title = { Text(i18n("结束 ${p.name}？", "End ${p.name}?")) },
             text = {
                 Text(
-                    "进程 ${p.pid}${if (p.root) "（以 root 运行）" else ""}。会先请求它退出，若不退出则强制停止。" +
+                    i18n("进程 ${p.pid}${if (p.root) "（以 root 运行）" else ""}。会先请求它退出，若不退出则强制停止。",
+                        "Process ${p.pid}${if (p.root) ", running as root" else ""}. It's asked to quit, then stopped if it doesn't. ") +
                         zh("Ending a helper (the window manager, D-Bus) can take the app down with it."),
                 )
             },
@@ -284,7 +286,7 @@ private fun ProcessRow(p: GuestProcess, onEnd: () -> Unit) {
             }
             Text(
                 "${p.pid} · ${"%.1f".format(p.cpu)}% · ${Formatter.formatShortFileSize(context, p.memory)}" +
-                    (if (p.threads > 1) " · ${p.threads} 个线程" else "") + " · ${stateLabel(p.state)}",
+                    (if (p.threads > 1) i18n(" · ${p.threads} 个线程", " · ${p.threads} threads") else "") + " · ${stateLabel(p.state)}",
                 style = MaterialTheme.typography.labelSmall,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -312,5 +314,5 @@ fun backgroundLabel(session: String): String = when {
     session == "files" -> zh("Files tab")
     session.startsWith("files-op") -> zh("Files: copying or extracting")
     session.startsWith("q") && session.drop(1).all(Char::isDigit) -> zh("Installs (apt)")
-    else -> "会话 $session"
+    else -> i18n("会话 $session", "Session $session")
 }

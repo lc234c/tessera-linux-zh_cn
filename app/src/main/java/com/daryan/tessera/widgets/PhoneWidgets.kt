@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.widgets
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.app.PendingIntent
@@ -155,8 +156,8 @@ object PhoneWidgets {
     /** The Running widget's heading: how many, as its icons may not show them all. */
     internal fun runningTitle(count: Int, shown: Int = SLOTS.size): String = when {
         count == 0 -> zh("Nothing's running")
-        count > shown -> "$count 个正在运行，显示 $shown 个"
-        else -> "$count 个正在运行"
+        count > shown -> i18n("$count 个正在运行，显示 $shown 个", "$count running, $shown shown")
+        else -> i18n("$count 个正在运行", "$count running")
     }
 
     private fun opensTessera(context: Context, views: RemoteViews) {

@@ -37,12 +37,15 @@ public class KeyInterceptor extends AccessibilityService {
             Settings.Secure.putString(activity.getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, "1");
             launchedAutomatically = true;
         } catch (SecurityException e) {
+            final boolean zh = java.util.Locale.getDefault().getLanguage().startsWith("zh");
             new AlertDialog.Builder(activity)
-                    .setTitle("权限被拒绝")
-                    .setMessage("Android 需要 WRITE_SECURE_SETTINGS 权限才能自动启动无障碍服务。\n" +
+                    .setTitle(zh ? "权限被拒绝" : "Permission denied")
+                    .setMessage((zh ? "Android 需要 WRITE_SECURE_SETTINGS 权限才能自动启动无障碍服务。\n" +
+                            "请使用 ADB 运行此命令：\n" +
+                            "adb shell pm grant " : "Android requires WRITE_SECURE_SETTINGS permission to start accessibility service automatically.\n" +
                             "Please, launch this command using ADB:\n" +
-                            "adb shell pm grant " + activity.getPackageName() + " android.permission.WRITE_SECURE_SETTINGS")
-                    .setNegativeButton("确定", null)
+                            "adb shell pm grant ") + activity.getPackageName() + " android.permission.WRITE_SECURE_SETTINGS")
+                    .setNegativeButton(zh ? "确定" : "OK", null)
                     .create()
                     .show();
 

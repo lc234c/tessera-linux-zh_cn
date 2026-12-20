@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.content.ActivityNotFoundException
@@ -144,7 +145,7 @@ fun OpenWithSheet(
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         try {
                             if (component != null) context.startActivity(intent.setComponent(component))
-                            else context.startActivity(chooserWithoutTessera(context, intent, "选择打开 ${entry.name} 的方式"))
+                            else context.startActivity(chooserWithoutTessera(context, intent, i18n("选择打开 ${entry.name} 的方式", "Open ${entry.name} with")))
                             onDismiss()
                         } catch (_: ActivityNotFoundException) {
                             onMessage(zh("That app can't open it"))
@@ -152,7 +153,7 @@ fun OpenWithSheet(
                             onMessage(zh("That app can't open it"))
                         }
                     }
-                    .onFailure { onMessage(it.message ?: "无法打开 ${entry.name}") }
+                    .onFailure { onMessage(it.message ?: i18n("无法打开 ${entry.name}", "Couldn't open ${entry.name}")) }
                 busy = false
             }
         }
@@ -206,10 +207,10 @@ fun OpenWithSheet(
                 val here = bundle.arch == flatpakArch()
                 InstallCard(
                     title = bundle.id,
-                    detail = "Flatpak 应用（${bundle.arch}，${bundle.branch}）",
+                    detail = i18n("Flatpak 应用（${bundle.arch}，${bundle.branch}）", "A Flatpak app (${bundle.arch}, ${bundle.branch})"),
                     button = zh("Install app"),
                     note = if (here) zh("flatpak installs it, with its runtime from Flathub, in the background; follow it under Installs. It then opens from Tessera's apps.")
-                    else "此文件适用于 ${bundle.arch} 处理器；本手机需要 ${flatpakArch()} 版本。",
+                    else i18n("此文件适用于 ${bundle.arch} 处理器；本手机需要 ${flatpakArch()} 版本。", "This file is for ${bundle.arch} processors; this phone needs the ${flatpakArch()} one."),
                     onInstall = if (here) ({ onInstallFlatpak(bundle) }) else null,
                 )
             }
@@ -232,8 +233,8 @@ fun OpenWithSheet(
                     note = when {
                         runs -> zh("Tessera unpacks it into Linux once, in the background (follow it under Installs), and adds it to your apps with its own icon. The file isn't needed afterwards.")
                         image.abi == null -> zh("This file isn't a program, so it can't be an AppImage that runs.")
-                        else -> "此 AppImage 适用于 ${com.daryan.tessera.container.AppImages.machineName(image.abi)} 处理器。" +
-                            "请寻找它的 ${com.daryan.tessera.container.AppImages.machineName(abi)} 版本下载。"
+                        else -> i18n("此 AppImage 适用于 ${com.daryan.tessera.container.AppImages.machineName(image.abi)} 处理器。", "This AppImage is for ${com.daryan.tessera.container.AppImages.machineName(image.abi)} processors. ") +
+                            i18n("请寻找它的 ${com.daryan.tessera.container.AppImages.machineName(abi)} 版本下载。", "Look for its ${com.daryan.tessera.container.AppImages.machineName(abi)} download.")
                     },
                     onInstall = if (runs) onInstallAppImage else null,
                 )
@@ -265,7 +266,7 @@ fun OpenWithSheet(
             if (linux.isEmpty()) {
                 Note(
                     if (o.mimes.isEmpty()) zh("Linux can't tell what kind of file this is.")
-                    else "这里没有能打开 ${o.mimes.first()} 的 Linux 应用。相关应用在商店中。",
+                    else i18n("这里没有能打开 ${o.mimes.first()} 的 Linux 应用。相关应用在商店中。", "No Linux app here opens ${o.mimes.first()}. Apps for it are in the Store."),
                 )
             } else {
                 AppTiles(linux.map { l ->
@@ -282,7 +283,7 @@ fun OpenWithSheet(
             val list = android
             when {
                 list == null -> Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { LoadingIndicator(Modifier.size(32.dp)) }
-                list.isEmpty() -> Note("没有 Android 应用表示可以打开 ${mime ?: "这类文件"}。试试其他应用：")
+                list.isEmpty() -> Note(i18n("没有 Android 应用表示可以打开 ${mime ?: "这类文件"}。试试其他应用：", "No Android app says it opens ${mime ?: "this kind of file"}. Try another one:"))
                 else -> AppTiles(list.map { a ->
                     Tile(a.label, { Image(a.icon, null, Modifier.size(36.dp)) }) { openInAndroid(a.component) }
                 })

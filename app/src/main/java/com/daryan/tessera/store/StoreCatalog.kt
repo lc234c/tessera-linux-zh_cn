@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.store
+import com.daryan.tessera.i18n
 
 import com.daryan.tessera.container.GuestRelease
 import kotlinx.coroutines.CoroutineScope
@@ -115,19 +116,19 @@ class StoreCatalog(private val dir: File, private val scope: CoroutineScope) {
         components.forEachIndexed { i, component ->
             val base = "${source.mirror}/dists/${source.suite}/$component/dep11"
             val share = 1f / components.size
-            _state.value = CatalogState.Loading("正在读取 $component 目录", i * share)
+            _state.value = CatalogState.Loading(i18n("正在读取 $component 目录", "Reading the $component catalog"), i * share)
             fetch("$base/Components-$arch.yml.gz") { input, total ->
                 val counted = Progress(input, total) { f ->
-                    _state.value = CatalogState.Loading("正在读取 $component 目录", (i + f * 0.5f) * share)
+                    _state.value = CatalogState.Loading(i18n("正在读取 $component 目录", "Reading the $component catalog"), (i + f * 0.5f) * share)
                 }
                 apps += Dep11.parse(GZIPInputStream(counted).bufferedReader().lineSequence(), "${source.key}/$component")
             }
             currentCoroutineContext().ensureActive()
-            _state.value = CatalogState.Loading("正在获取 $component 图标", (i + 0.5f) * share)
+            _state.value = CatalogState.Loading(i18n("正在获取 $component 图标", "Getting $component icons"), (i + 0.5f) * share)
             val icons = File(dir, "icons/${source.key}/$component").apply { deleteRecursively() }
             fetch("$base/icons-128x128.tar.gz") { input, total ->
                 val counted = Progress(input, total) { f ->
-                    _state.value = CatalogState.Loading("正在获取 $component 图标", (i + 0.5f + f * 0.5f) * share)
+                    _state.value = CatalogState.Loading(i18n("正在获取 $component 图标", "Getting $component icons"), (i + 0.5f + f * 0.5f) * share)
                 }
                 Tar.extractFlat(GZIPInputStream(counted), icons) { it.endsWith(".png") }
             }

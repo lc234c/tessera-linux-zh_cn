@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.Image
@@ -157,7 +158,7 @@ fun StoreScreen(
                     }
                     CommandLineHint()
                     Text(
-                        "来自 ${source.label} 的 ${shown.size} 个应用",
+                        i18n("来自 ${source.label} 的 ${shown.size} 个应用", "${shown.size} apps from ${source.label}"),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 4.dp, bottom = 4.dp),
@@ -304,7 +305,7 @@ private fun FlathubSetup(job: QueueJob?, onSetUp: () -> Unit) {
                 }
                 else -> {
                     if (state is JobState.Failed) {
-                        Text("设置失败：${state.message}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                        Text(i18n("设置失败：${state.message}", "Setup failed: ${state.message}"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         Spacer(Modifier.height(8.dp))
                     }
                     Button(onClick = onSetUp, modifier = Modifier.fillMaxWidth().height(52.dp)) {
@@ -434,11 +435,11 @@ fun StoreAppSheet(
                 if (blocker == null) {
                     Text(
                         if (app.source == StoreSource.FLATHUB) {
-                            "使用 flatpak 从 Flathub 安装 ${app.name} 及其所需的运行时，然后将其添加到你的应用。" +
+                            i18n("使用 flatpak 从 Flathub 安装 ${app.name} 及其所需的运行时，然后将其添加到你的应用。", "Installs ${app.name} from Flathub with flatpak, with the runtime it needs, then adds it to your apps.") +
                                 if (firstFlathub) zh(" As the first Flathub app here, it also downloads the runtimes Flathub apps share, ") +
                                     zh("often several hundred MB, so it takes longer. Apps after it that use the same runtimes install faster.") else ""
                         } else {
-                            "在可查看的终端中用 apt 安装 Debian ${app.component} 的 ${app.pkg}，" +
+                            i18n("在可查看的终端中用 apt 安装 Debian ${app.component} 的 ${app.pkg}，", "Installs ${app.pkg} from Debian ${app.component} with apt, in a terminal you can watch, ") +
                                 zh("then adds it to your apps.")
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -485,7 +486,7 @@ fun StoreAppSheet(
             }
             Spacer(Modifier.height(16.dp))
             Text(
-                if (app.source == StoreSource.FLATHUB) "Flathub · ${app.id}" else "软件包 ${app.pkg} · Debian ${app.component}",
+                if (app.source == StoreSource.FLATHUB) "Flathub · ${app.id}" else i18n("软件包 ${app.pkg} · Debian ${app.component}", "Package ${app.pkg} · Debian ${app.component}"),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.background
@@ -72,7 +73,7 @@ fun HomeSettingsSheet(
             }
 
             Section(zh("Grid"))
-            Choices(HomeLayout.COLUMNS, layout.columns, { if (it == 0) zh("Fit screen") else "每行 $it 个" }, store::setColumns)
+            Choices(HomeLayout.COLUMNS, layout.columns, { if (it == 0) zh("Fit screen") else i18n("每行 $it 个", "$it across") }, store::setColumns)
 
             Section(zh("Icon size"))
             Choices(HomeIconSize.entries, layout.iconSize, { it.label }, store::setIconSize)
@@ -164,7 +165,7 @@ private fun ShapeChoices(selected: String?, none: String, onPick: (String?) -> U
                     .clip(polygon.toShape())
                     .background(if (chosen) c.primary else c.secondaryContainer)
                     .clickable { onPick(key) }
-                    .semantics { contentDescription = "形状 $key" },
+                    .semantics { contentDescription = i18n("形状 $key", "Shape $key") },
             ) {
                 if (chosen) Icon(Icons.Rounded.Check, zh("Chosen"), tint = c.onPrimary, modifier = Modifier.size(20.dp))
             }
@@ -223,7 +224,7 @@ fun IconColorSheet(
                             .background(color)
                             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                             .clickable { onPick(argb) }
-                            .semantics { contentDescription = "颜色 ${i + 1}" },
+                            .semantics { contentDescription = i18n("颜色 ${i + 1}", "Color ${i + 1}") },
                     ) {
                         if (current == argb) Icon(Icons.Rounded.Check, zh("Chosen"), tint = contentColorOn(color))
                     }

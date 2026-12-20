@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.container
+import com.daryan.tessera.i18n
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -106,7 +107,7 @@ class GuestShell private constructor(private val process: Process) : Closeable {
 
     private fun died(): String {
         val why = log.toString().trim().lineSequence().lastOrNull { it.isNotBlank() }
-        return if (why != null) "Linux shell 已停止：$why" else "Linux shell 已停止"
+        return if (why != null) i18n("Linux shell 已停止：$why", "The Linux shell stopped: $why") else i18n("Linux shell 已停止", "The Linux shell stopped")
     }
 
     override fun close() {

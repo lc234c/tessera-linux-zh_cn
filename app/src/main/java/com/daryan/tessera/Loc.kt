@@ -940,8 +940,16 @@ object Loc {
         "Static host names" to "静态主机名",
     )
 
-    fun t(en: String): String = zh[en] ?: en
+    fun isChinese(): Boolean = java.util.Locale.getDefault().language.startsWith("zh")
+
+    fun t(en: String): String = if (isChinese()) zh[en] ?: en else en
 }
 
 /** 把界面上的英文文案换成中文。 */
 fun zh(en: String): String = Loc.t(en)
+
+/** 当前系统语言是否为中文。 */
+fun isChinese(): Boolean = Loc.isChinese()
+
+/** 按系统语言二选一：中文系统返回中文文案，其他系统返回英文文案。 */
+fun i18n(zhText: String, enText: String): String = if (Loc.isChinese()) zhText else enText

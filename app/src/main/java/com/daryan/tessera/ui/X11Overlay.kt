@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.content.Context
@@ -424,7 +425,7 @@ private fun ScalePage(actions: X11Actions, desktop: Boolean) {
             actions.setScale(null)
         },
         enabled = percent != reset,
-    ) { Text(if (applied == null) "默认（$default%）" else "已应用大小（$applied%）") }
+    ) { Text(if (applied == null) i18n("默认（$default%）", "Default ($default%)") else i18n("已应用大小（$applied%）", "Applied size ($applied%)")) }
     if (desktop) return TitleBarChoices(actions)
     Spacer(Modifier.height(16.dp))
     FullscreenSwitch(actions)
@@ -537,11 +538,11 @@ private fun ApplyScale(percent: Int, actions: X11Actions) {
     FilledTonalButton(
         onClick = { actions.restartAtScale(percent, ScaleRestart.ALWAYS) },
         modifier = Modifier.fillMaxWidth(),
-    ) { Text("重启并保留 $percent%") }
+    ) { Text(i18n("重启并保留 $percent%", "Restart and keep $percent%")) }
     TextButton(
         onClick = { actions.restartAtScale(percent, ScaleRestart.THIS_SESSION) },
         modifier = Modifier.fillMaxWidth(),
-    ) { Text("以 $percent% 重启（仅本次会话）") }
+    ) { Text(i18n("以 $percent% 重启（仅本次会话）", "Restart at $percent% for this session")) }
 }
 
 @Composable

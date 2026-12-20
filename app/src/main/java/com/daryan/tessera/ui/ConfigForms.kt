@@ -4,6 +4,7 @@
 @file:OptIn(ExperimentalLayoutApi::class)
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import androidx.compose.foundation.layout.Arrangement
@@ -112,7 +113,7 @@ private fun ShellForm(rc: ShellRc, onChange: (ShellRc) -> Unit) {
     }
     AddButton(zh("Add alias")) { onChange(rc.copy(lines = rc.lines + RcLine.Alias("", ""))) }
 
-    if (rc.otherCount > 0) KeptNote("另外 ${rc.otherCount} 行（注释、函数、条件）保持原样。可在文本视图中编辑。")
+    if (rc.otherCount > 0) KeptNote(i18n("另外 ${rc.otherCount} 行（注释、函数、条件）保持原样。可在文本视图中编辑。", "${rc.otherCount} other lines (comments, functions, conditions) are kept as written. Edit them in the text view."))
 }
 
 private fun isNameChar(c: Char) = c.isLetterOrDigit() || c == '_'
@@ -192,7 +193,7 @@ private fun ResolvForm(model: ResolvConf, onChange: (ResolvConf) -> Unit) {
     }
     AddButton(zh("Add server")) { onChange(model.copy(lines = model.lines + ResolvLine.Server(""))) }
     val other = model.lines.count { it is ResolvLine.Other && it.text.isNotBlank() }
-    if (other > 0) KeptNote("另外 $other 行（搜索域、选项、注释）保持原样。")
+    if (other > 0) KeptNote(i18n("另外 $other 行（搜索域、选项、注释）保持原样。", "$other other lines (search domains, options, comments) are kept as written."))
 }
 
 @Composable

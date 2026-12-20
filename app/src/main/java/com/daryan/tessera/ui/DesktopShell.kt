@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.ui
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.app.Activity
@@ -443,7 +444,7 @@ fun DesktopShell(actions: DesktopActions) {
                     message = when (val n = actions.importDropped(uris)) {
                         0 -> zh("Couldn't put that on the desktop")
                         1 -> zh("Added to the desktop")
-                        else -> "已向桌面添加 $n 个文件"
+                        else -> i18n("已向桌面添加 $n 个文件", "$n files added to the desktop")
                     }
                 }
                 return true
@@ -558,7 +559,7 @@ fun DesktopShell(actions: DesktopActions) {
             onStart = { startOpen = it },
             launchable = { app -> apps.any { it.id == app.id } },
             onLaunch = { app -> if (!actions.launch(app)) message = stillStarting },
-            onAddToDesktop = { app -> message = if (actions.addToDesktop(app)) "${app.name} 已在桌面上" else stillStarting },
+            onAddToDesktop = { app -> message = if (actions.addToDesktop(app)) i18n("${app.name} 已在桌面上", "${app.name} is on the desktop") else stillStarting },
             showingDesktop = main.isNotEmpty() && main.all { it.hidden },
             onShowDesktop = showDesktop,
             workspace = workspace,
@@ -642,7 +643,7 @@ fun DesktopShell(actions: DesktopActions) {
                 windows = all.size,
                 wide = vertical,
                 onLaunch = { app -> if (actions.launch(app)) startOpen = false else message = stillStarting },
-                onAddToDesktop = { app -> message = if (actions.addToDesktop(app)) "${app.name} 已在桌面上" else stillStarting },
+                onAddToDesktop = { app -> message = if (actions.addToDesktop(app)) i18n("${app.name} 已在桌面上", "${app.name} is on the desktop") else stillStarting },
                 onPin = { app, on -> actions.setPinned(app.id, on) },
                 onDragStart = { app, at ->
                     dragAt.value = at
@@ -653,8 +654,8 @@ fun DesktopShell(actions: DesktopActions) {
                     dragApp?.let { app ->
                         message = if (dockBounds.contains(dragAt.value)) {
                             actions.setPinned(app.id, true)
-                            "${app.name} 已固定在 Dock"
-                        } else if (actions.addToDesktop(app)) "${app.name} 已在桌面上" else stillStarting
+                            i18n("${app.name} 已固定在 Dock", "${app.name} is on the dock")
+                        } else if (actions.addToDesktop(app)) i18n("${app.name} 已在桌面上", "${app.name} is on the desktop") else stillStarting
                     }
                     dragApp = null
                     startOpen = false
@@ -1056,7 +1057,7 @@ private fun DockApp(
             if (windows.isNotEmpty()) {
                 HorizontalDivider()
                 DropdownMenuItem(
-                    text = { Text(if (windows.size == 1) zh("Close") else "全部关闭（共 ${windows.size} 个）", color = colors.error) },
+                    text = { Text(if (windows.size == 1) zh("Close") else i18n("全部关闭（共 ${windows.size} 个）", "Close all ${windows.size}"), color = colors.error) },
                     leadingIcon = { Icon(Icons.Rounded.Close, null, tint = colors.error) },
                     onClick = { menu = false; windows.forEach { actions.close(it.id) } },
                 )
@@ -1087,7 +1088,7 @@ private fun Workspaces(vertical: Boolean, current: Int, count: Int, onPick: (Int
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(28.dp).clip(CircleShape)
                     .background(if (on) colors.secondaryContainer else Color.Transparent)
-                    .clickable(onClickLabel = "桌面 ${n + 1}") { onPick(n) },
+                    .clickable(onClickLabel = i18n("桌面 ${n + 1}", "Desktop ${n + 1}")) { onPick(n) },
             ) {
                 Text("${n + 1}", style = MaterialTheme.typography.labelMedium, color = if (on) colors.onSecondaryContainer else colors.onSurfaceVariant)
             }
@@ -1438,7 +1439,7 @@ private fun StartMenu(
                         Icon(LauncherIcons.History, null)
                         Spacer(Modifier.width(12.dp))
                         Text(
-                            if (reopen.size == 1) "再次打开 ${reopen[0].name}" else "打开上次的 ${reopen.size} 个应用",
+                            if (reopen.size == 1) i18n("再次打开 ${reopen[0].name}", "Open ${reopen[0].name} again") else i18n("打开上次的 ${reopen.size} 个应用", "Open the ${reopen.size} apps from last time"),
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
@@ -1479,7 +1480,7 @@ private fun StartMenu(
                         when (windows) {
                             0 -> zh("Nothing open · hold an app to drag it out")
                             1 -> zh("1 window open")
-                            else -> " $windows 个窗口已打开"
+                            else -> i18n(" $windows 个窗口已打开", "$windows windows open")
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
@@ -1601,7 +1602,7 @@ private fun Overview(
                 if (workspaces > 1) {
                     item(key = "ws-$n", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
                         Text(
-                            "桌面 ${n + 1}" + if (n == workspace) zh(" · in view") else "",
+                            i18n("桌面 ${n + 1}", "Desktop ${n + 1}") + if (n == workspace) zh(" · in view") else "",
                             style = MaterialTheme.typography.titleSmall,
                             color = Color.White,
                         )
@@ -1669,7 +1670,7 @@ private fun WindowCard(
             if (workspaces > 1) {
                 HorizontalDivider()
                 (0 until workspaces).filter { it != window.desktop }.forEach { n ->
-                    DropdownMenuItem(text = { Text("移到桌面 ${n + 1}") }, onClick = { menu = false; actions.moveToWorkspace(window.id, n) })
+                    DropdownMenuItem(text = { Text(i18n("移到桌面 ${n + 1}", "Move to desktop ${n + 1}")) }, onClick = { menu = false; actions.moveToWorkspace(window.id, n) })
                 }
             }
         }

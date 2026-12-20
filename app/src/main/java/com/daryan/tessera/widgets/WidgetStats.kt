@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package com.daryan.tessera.widgets
+import com.daryan.tessera.i18n
 import com.daryan.tessera.zh
 
 import android.app.ActivityManager
@@ -32,19 +33,19 @@ data class WidgetStats(
     val memoryPercent get() = (memoryFraction * 100).roundToInt()
     val storagePercent get() = (storageFraction * 100).roundToInt()
 
-    val memoryText get() = "已用 ${size(memoryUsed)}，共 ${size(memoryTotal)}"
-    val storageText get() = "可用 ${size(storageFree)}，共 ${size(storageTotal)}"
+    val memoryText get() = i18n("已用 ${size(memoryUsed)}，共 ${size(memoryTotal)}", "${size(memoryUsed)} of ${size(memoryTotal)} used")
+    val storageText get() = i18n("可用 ${size(storageFree)}，共 ${size(storageTotal)}", "${size(storageFree)} free of ${size(storageTotal)}")
 
     /** What fits under a ring. */
-    val memoryShort get() = "已用 ${size(memoryUsed)}"
-    val storageShort get() = "可用 ${size(storageFree)}"
+    val memoryShort get() = i18n("已用 ${size(memoryUsed)}", "${size(memoryUsed)} used")
+    val storageShort get() = i18n("可用 ${size(storageFree)}", "${size(storageFree)} free")
 
     /** What fits beside the widget's title. */
-    val runningShort get() = "$running 个运行中"
+    val runningShort get() = i18n("$running 个运行中", "$running running")
     val runningText get() = when (running) {
         0 -> zh("No Linux apps running")
         1 -> zh("1 Linux app running")
-        else -> "$running 个 Linux 应用正在运行"
+        else -> i18n("$running 个 Linux 应用正在运行", "$running Linux apps running")
     }
 
     companion object {
