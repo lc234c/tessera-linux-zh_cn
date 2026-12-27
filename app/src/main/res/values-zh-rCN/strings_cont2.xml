@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Droidspaces.kt -->
+    <string name="droidspaces_unusable_name">容器名称不可用</string>
+    <string name="droidspaces_no_apt_get">此容器没有 apt-get</string>
+    <string name="droidspaces_config_unreadable">无法读取容器配置（配置可能位于 %1$s 之外）</string>
+    <string name="droidspaces_config_save_failed">无法保存容器配置：%1$s</string>
+    <string name="droidspaces_no_answer">Droidspaces 未及时响应</string>
+
+    <!-- RootfsInstaller.kt -->
+    <string name="rootfs_chroot_install_failed">chroot 安装失败</string>
+    <string name="rootfs_chroot_already_at">%1$s 已存在 Linux 系统</string>
+    <string name="rootfs_installed_at">已安装到 %1$s</string>
+    <string name="rootfs_couldnt_make_executable">无法将 %1$s 设置为可执行文件</string>
+    <string name="rootfs_extract_failed">解压失败（%1$d）：%2$s</string>
+    <string name="rootfs_ptrace_refused">这台手机不允许 Tessera 跟踪自己的进程（ptrace），而 PRoot 模式运行任何程序都需要它。某些系统会按应用阻止该功能：在 GrapheneOS 上，请在 Tessera 的应用信息中开启“原生代码调试”（Android 可能已显示指向该设置的通知），然后重试。拥有 root 时，chroot 模式不需要它。</string>
+    <string name="rootfs_not_removing_foreign">未删除 %1$s：该目录不属于 Tessera。</string>
+    <string name="rootfs_nothing_removed_mounted">未删除任何内容：%1$s 仍处于挂载状态。请重启手机后重试。</string>
+    <string name="rootfs_couldnt_remove_all">无法完全删除 %1$s。</string>
+    <string name="rootfs_removed">已删除 %1$s</string>
+    <string name="rootfs_root_refused">root 权限被拒绝。</string>
+    <string name="rootfs_remove_start_failed">无法开始删除。</string>
+
+    <!-- Flatpak.kt -->
+    <string name="flatpak_ready">Flathub 已就绪</string>
+    <string name="flatpak_not_flathub_id">不是 Flathub id：%1$s</string>
+    <string name="flatpak_not_bundle_id">不是 Flatpak 应用 id：%1$s</string>
+    <string name="flatpak_bwrap_heredoc">替身脚本不能包含 heredoc 结束标记</string>
+    <string name="flatpak_not_updated_all">未更新：%1$s</string>
+    <string name="flatpak_not_updated_one">%1$s 未更新</string>
+    <string name="flatpak_damaged_runtime">其运行时 %1$s %2$s 已损坏：缺少它需要的程序。请卸载使用该运行时的所有应用，然后重新安装。</string>
+
+    <!-- LinuxBackup.kt -->
+    <string name="linuxbackup_refusal_not_backup">该文件不是 PRoot 模式 Linux 系统的备份。每种引擎都有各自的系统和备份。</string>
+    <string name="linuxbackup_refusal_wrong_engine">该备份不是 PRoot 模式 Linux 系统的备份。</string>
+    <string name="linuxbackup_refusal_abi">该备份来自另一种处理器架构的手机（%1$s），其程序无法在此手机上运行。</string>
+    <string name="linuxbackup_refusal_wrong_path">该备份是在 Tessera 文件位于 %1$s 时制作的；此处文件位于 %2$s，且备份内部的链接仍指向旧位置。它只能在同一用户配置文件中恢复。</string>
+    <string name="linuxbackup_backing_up">正在备份</string>
+    <string name="linuxbackup_step_failed">%1$s 失败：%2$s</string>
+    <string name="linuxbackup_unpack_failed">解包备份失败：%1$s</string>
+    <string name="linuxbackup_restore_failed">恢复失败</string>
+    <string name="linuxbackup_restore_still_there">此处已存在 Linux 系统。请先在“设置”中移除，然后再恢复。</string>
+    <string name="linuxbackup_restore_unpack_failed">无法解包备份。</string>
+    <string name="linuxbackup_restore_wrong_engine">该文件不是 chroot 模式 Linux 系统的备份。每种引擎各自独立。</string>
+    <string name="linuxbackup_restored">已恢复</string>
+    <string name="linuxbackup_root_refused">root 权限被拒绝。</string>
+    <string name="linuxbackup_restore_start_failed">无法开始恢复。</string>
+    <string name="linuxbackup_tar_ended_with">tar 以 %1$d 结束</string>
+    <plurals name="linuxbackup_and_more">
+        <item quantity="one">以及另外 %1$d 个</item>
+        <item quantity="other">以及另外 %1$d 个</item>
+    </plurals>
+    <string name="linuxbackup_couldnt_clear">无法清除 %1$s</string>
+</resources>

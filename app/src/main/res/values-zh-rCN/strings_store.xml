@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="store_category_all">全部</string>
+    <string name="store_category_internet">互联网</string>
+    <string name="store_category_office">办公</string>
+    <string name="store_category_graphics">图形</string>
+    <string name="store_category_media">媒体</string>
+    <string name="store_category_development">开发</string>
+    <string name="store_category_games">游戏</string>
+    <string name="store_category_education">教育</string>
+    <string name="store_category_science">科学</string>
+    <string name="store_category_utilities">工具</string>
+    <string name="store_category_system">系统</string>
+
+    <plurals name="store_apps_from">
+        <item quantity="one">%2$s 的 %1$d 个应用</item>
+        <item quantity="other">%2$s 的 %1$d 个应用</item>
+    </plurals>
+
+    <string name="store_debian_first_load">仅首次：从 Debian 下载约 20 MB 的应用列表和图标。</string>
+    <string name="store_flathub_first_load">仅首次：从 Flathub 下载约 10 MB 的应用列表。图标随滚动加载。</string>
+    <string name="store_load_failed_title">无法加载商店</string>
+    <string name="store_command_line_hint">更喜欢命令行？可从应用中打开 Root shell 或 Terminal，按 Linux 常用方式安装：apt install、wget 或 curl 下载 .deb/AppImage、pip 等。添加菜单项的应用会出现在应用列表中。</string>
+    <string name="store_install_from_file">从文件安装（.deb、.flatpak、AppImage）</string>
+    <string name="store_clear_search">清除</string>
+    <string name="store_installed">已安装</string>
+    <string name="store_search_apps">搜索应用</string>
+
+    <string name="store_flathub_title">来自 Flathub 的应用</string>
+    <string name="store_flathub_body">可选。Flathub 有 Debian 没有的应用，版本通常更新，并由开发者构建。完成设置后，该系统会安装 flatpak 并添加 Flathub；每个系统只需设置一次。</string>
+    <string name="store_flathub_bullet_arm64">仅列出为本手机处理器（arm64）构建的应用。</string>
+    <string name="store_flathub_bullet_runtimes">应用共享运行时；某个运行时的第一个应用会一并下载它，通常 0.5 到 2 GB。</string>
+    <string name="store_flathub_bullet_sandbox">Tessera 自行启动应用，并使用你在这里授予的权限，而不使用 Android 无法运行的 Flatpak 沙盒。</string>
+    <string name="store_flathub_setup_failed">设置失败：%1$s</string>
+    <string name="store_setup_flathub">设置 Flathub</string>
+
+    <string name="store_flathub_install_note">使用 flatpak 从 Flathub 安装 %1$s 及其所需的运行时，然后将其添加到你的应用。</string>
+    <string name="store_flathub_first_install_note">作为此处第一个 Flathub 应用，它还会下载 Flathub 应用共享的运行时，通常有数百 MB，因此耗时更长。后续使用相同运行时的应用会安装得更快。</string>
+    <string name="store_debian_install_note">使用 apt 在可查看的终端中从 Debian %2$s 安装 %1$s，然后将其添加到应用中。</string>
+    <string name="store_uninstall">卸载 </string>
+    <string name="store_screenshot">截图</string>
+    <string name="store_about">关于</string>
+    <string name="store_flathub_meta">Flathub · %1$s</string>
+    <string name="store_debian_meta">软件包 %1$s · Debian %2$s</string>
+
+    <string name="installs_title">安装</string>
+    <string name="installs_clear_finished">清除已完成</string>
+    <string name="installs_install_file">安装文件</string>
+    <string name="installs_empty_title">没有安装任务</string>
+    <string name="installs_empty_body">安装或移除的应用会在此排队执行，并保留记录直到你清除。点击右上角“从文件安装”可打开下载目录，选择 .deb、.flatpak 或 AppImage。</string>
+    <string name="installs_section_now">现在</string>
+    <string name="installs_section_waiting">等待中</string>
+    <string name="installs_section_finished">已完成</string>
+
+    <string name="installs_updates_title">更新</string>
+    <string name="installs_updates_linux_only">Linux 系统自身的程序通过 apt 更新，完成后会显示更改内容。</string>
+    <string name="installs_updates_checking">正在询问 Flathub…</string>
+    <string name="installs_updates_newer">Flathub 上有新版本：%1$s</string>
+    <plurals name="installs_updates_more">
+        <item quantity="one">以及另外 %1$d 个</item>
+        <item quantity="other">以及另外 %1$d 个</item>
+    </plurals>
+    <string name="installs_updates_failed">无法连接 Flathub。联网后再试。</string>
+    <string name="installs_updates_not_checked">打开此页面时会检查 Flathub 应用是否有新版本。</string>
+    <string name="installs_updates_current">截至 %1$s，Flathub 应用均为最新版本。</string>
+    <string name="installs_update_all">全部更新</string>
+    <string name="installs_check_now">立即检查</string>
+    <string name="installs_update_linux">更新 Linux</string>
+
+    <string name="installs_remove_job">移除 %1$s</string>
+    <string name="installs_log_not_started">尚未开始。</string>
+    <string name="installs_log_no_output">尚无输出。</string>
+    <string name="installs_clip_label">%1$s 日志</string>
+    <string name="installs_log_failed_hint">最后几行通常会说明原因。</string>
+
+    <string name="installqueue_status_waiting">等待中</string>
+    <string name="installqueue_status_installed">已安装</string>
+    <string name="installqueue_status_removed">已移除</string>
+    <string name="installqueue_status_failed">失败：%1$s</string>
+    <string name="installqueue_verb_installing">正在安装 %1$s</string>
+    <string name="installqueue_verb_removing">正在移除 %1$s</string>
+    <string name="installqueue_content_desc">安装队列</string>
+    <string name="installqueue_more_count">+%1$d</string>
+</resources>

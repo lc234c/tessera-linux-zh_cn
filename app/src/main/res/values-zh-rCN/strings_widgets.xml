@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_tap_to_choose">点击选择</string>
+    <string name="widget_running_none">没有正在运行的内容</string>
+    <string name="widget_running_count">%1$d 个运行中</string>
+    <string name="widget_running_count_shown">%1$d 个正在运行，显示 %2$d 个</string>
+    <string name="widget_choose_shortcut">选择快捷方式</string>
+    <string name="widget_choose_app">选择应用</string>
+    <string name="widget_memory_used">已用 %1$s</string>
+    <string name="widget_storage_free">可用 %1$s</string>
+    <string name="widget_stats_title">此手机</string>
+</resources>

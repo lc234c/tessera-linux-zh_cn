@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- InstallQueue.kt -->
+    <string name="installq_status_starting">正在启动</string>
+    <string name="installq_status_stopped">已停止</string>
+    <string name="installq_status_killed">已被终止（信号 9），很可能因 Android 后台进程限制；请查看“设置”</string>
+    <string name="installq_status_signal_filter">因 Android 系统调用筛选器停止（信号 31）；请使用“复制诊断信息”报告</string>
+    <string name="installq_status_ended_signal">因信号 %1$d 结束</string>
+    <string name="installq_error_apt_failed">apt 失败（%1$d）</string>
+    <string name="installq_error_couldnt_start">无法启动</string>
+    <string name="installq_fallback_adding">不在当前系统软件源中：%1$s。正在为这些软件包添加 Debian 13 源</string>
+    <string name="installq_fallback_update_failed">无法读取 Debian 软件源；将继续而不使用它们</string>
+    <string name="installq_fallback_no_keyring">此处没有 Debian keyring，因此无法添加其软件源</string>
+    <string name="installq_skip_optional">跳过 %1$s：此系统没有该软件包</string>
+    <string name="installq_retry_setup">正在完成中断的软件包配置并重试</string>
+    <string name="installq_apt_refreshing">正在刷新软件包列表</string>
+    <string name="installq_apt_preparing">正在准备</string>
+    <string name="installq_apt_downloading">正在下载</string>
+    <string name="installq_apt_installing">正在安装</string>
+    <string name="installq_flatpak_installing">正在安装</string>
+    <string name="installq_flatpak_updating">正在更新</string>
+    <string name="installq_flatpak_uninstalling">正在卸载</string>
+    <string name="installq_flatpak_runtime">%1$s 运行时 %2$s</string>
+    <string name="installq_flatpak_step_of">%1$d / %2$d</string>
+
+    <!-- MissingPackages.kt -->
+    <string name="missingpkg_command">程序 %1$s</string>
+    <string name="missingpkg_python_module">Python 模块 %1$s</string>
+    <string name="missingpkg_typelib">%1$s（GObject introspection）</string>
+    <string name="missingpkg_none_found">E：没有 Debian 软件包包含 %1$s</string>
+    <string name="missingpkg_package_mark">已在以下软件包中找到</string>
+    <string name="missingpkg_script_installing_apt_file">正在安装 apt-file，用于按文件查找软件包</string>
+    <string name="missingpkg_script_downloading_lists">正在下载 Debian 的软件包文件清单（数十 MB，最多每周一次）</string>
+    <string name="missingpkg_script_looking">正在使用 %1$s 查找软件包</string>
+    <string name="missingpkg_script_installing_pkg">正在安装 %1$s</string>
+
+    <!-- StoreCatalog.kt -->
+    <string name="storecat_loading_catalog">正在读取 %1$s 目录</string>
+    <string name="storecat_loading_icons">正在获取 %1$s 图标</string>
+    <string name="storecat_http_error">GET %1$s：HTTP %2$d</string>
+
+    <!-- FlathubCatalog.kt -->
+    <string name="flathubcat_loading_catalog">正在读取 Flathub 目录</string>
+    <string name="flathubcat_http_error">GET %1$s：HTTP %2$d</string>
+
+    <!-- Tar.kt -->
+    <string name="tar_truncated_header">tar 头信息不完整</string>
+    <string name="tar_truncated_entry">tar 条目不完整</string>
+</resources>

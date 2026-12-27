@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LauncherViewModel.kt: backend modes -->
+    <string name="vm_backend_proot_label">PRoot</string>
+    <string name="vm_backend_chroot_label">Chroot（root）</string>
+    <string name="vm_backend_droidspaces_label">Droidspaces（root）</string>
+    <string name="vm_backend_proot_short">PRoot</string>
+    <string name="vm_backend_chroot_short">Chroot</string>
+    <string name="vm_backend_droidspaces_short">Droidspaces</string>
+
+    <!-- LauncherViewModel.kt: tabs -->
+    <string name="vm_tab_all">全部</string>
+    <string name="vm_tab_favorites">收藏</string>
+
+    <!-- LauncherViewModel.kt: messages and errors -->
+    <string name="vm_job_missing_title">%1$s 需要：%2$s</string>
+    <string name="vm_job_compositor">合成器（%1$s）</string>
+    <string name="vm_msg_installing_compositor">正在安装合成器；可在“安装”中查看进度</string>
+    <string name="vm_err_open_file">无法打开该文件</string>
+    <string name="vm_theme_imported">已导入 %1$s</string>
+    <string name="vm_theme_imported_light_dark">已导入 %1$s（浅色与深色）</string>
+    <string name="vm_err_import_theme">无法导入：%1$s</string>
+    <string name="vm_err_phantom_limit">无法修改；root 权限是否被拒绝？</string>
+    <string name="vm_msg_wait_install_remove">请等待安装完成或取消安装，然后再移除 Linux</string>
+    <string name="vm_msg_linux_removed">已从 chroot 模式移除 Linux</string>
+    <string name="vm_msg_linux_removed_limit_failed">Linux 已移除，但无法恢复 Android 进程限制</string>
+    <string name="vm_backup_busy">已有备份或恢复正在执行</string>
+    <string name="vm_backup_droidspaces">Droidspaces 会为其容器单独备份</string>
+    <string name="vm_backup_wait_install">请先等待正在安装的任务完成</string>
+    <string name="vm_backup_close_apps">请先关闭正在运行的 Linux 应用：它们运行时会修改文件</string>
+    <string name="vm_err_no_root">未找到 root 权限</string>
+    <string name="vm_msg_backup_done">Linux 已备份</string>
+    <string name="vm_err_backup_failed">备份失败</string>
+    <string name="vm_err_restore_failed">恢复失败</string>
+    <string name="vm_msg_restore_done">Linux 已恢复</string>
+    <plurals name="vm_files_count">
+        <item quantity="one">%1$d 个文件</item>
+        <item quantity="other">%1$d 个文件</item>
+    </plurals>
+
+    <!-- LauncherViewModel.kt: Droidspaces -->
+    <string name="vm_ds_starting">正在启动</string>
+    <string name="vm_ds_installing_tools">正在安装 util-linux，位置：</string>
+    <string name="vm_ds_stopping">正在停止</string>
+    <string name="vm_ds_setting_up">正在设置</string>
+    <string name="vm_container_failed">%1$s %2$s 失败：%3$s</string>
+    <string name="vm_ds_no_reason">Droidspaces 未给出原因</string>
+
+    <!-- LauncherViewModel.kt: blockers -->
+    <string name="vm_checking_system">正在检查系统</string>
+    <string name="vm_blocker_no_proot">此构建尚未包含 PRoot</string>
+    <string name="vm_blocker_no_linux">尚未安装 Linux 系统</string>
+    <string name="vm_blocker_no_chroot_linux">chroot 模式尚未安装 Linux 系统</string>
+    <string name="vm_blocker_checking_ds">正在检查 Droidspaces</string>
+    <string name="vm_blocker_no_ds">未安装 Droidspaces</string>
+    <string name="vm_blocker_no_ds_containers">未找到 Droidspaces 容器</string>
+    <string name="vm_blocker_pick_ds">请在“设置”中选择 Droidspaces 容器</string>
+    <string name="vm_blocker_ds_unsupported">Tessera 目前无法使用 %1$s 容器；请在“设置”中选择 Debian 或 Ubuntu 容器</string>
+    <string name="vm_blocker_ds_not_setup">请在“设置”中为 Tessera 配置容器</string>
+    <string name="vm_blocker_ds_stopped">%1$s 已停止；请在“设置”中启动它</string>
+    <string name="vm_blocker_ds_missing_tools">%1$s 缺少 %2$s；请在“设置”中安装</string>
+
+    <!-- LauncherViewModel.kt: install queue and apps -->
+    <string name="vm_job_graphics_libs">图形与应用运行库</string>
+    <string name="vm_job_gui_helpers">声音、键盘和主题辅助组件</string>
+    <string name="vm_job_flathub_updates">Flathub 更新</string>
+    <string name="vm_job_app_update">%1$s 更新</string>
+    <string name="vm_job_linux_updates">Linux 系统更新</string>
+    <string name="vm_job_adb">adb 和 fastboot</string>
+    <string name="vm_msg_installing">正在安装 %1$s；可在“安装”中查看进度</string>
+    <string name="vm_msg_adding">正在添加 %1$s；可在“安装”中查看进度</string>
+    <string name="vm_msg_installing_adb">正在安装 adb 和 fastboot；可在“安装”中查看进度</string>
+    <string name="vm_err_linux_not_ready">Linux 尚未就绪</string>
+    <string name="vm_err_file_not_ready">无法准备 %1$s</string>
+    <string name="vm_err_tarball_no_program">%1$s 已解压，但没有可启动的程序</string>
+    <string name="vm_err_flathub_first">请先在商店中设置 Flathub：它会安装 flatpak，而此应用需要的运行时也来自 Flathub</string>
+    <string name="vm_err_flatpak_launcher">%1$s 已安装，但未找到可用于将其添加到启动器的文件</string>
+    <string name="vm_adb_needs_root">需要 root</string>
+    <string name="vm_adb_ds_unavailable">Droidspaces 容器暂不支持</string>
+    <string name="vm_adb_needs_network">还需要网络权限</string>
+    <string name="vm_err_adb_control">%1$s 无法控制此手机：%2$s</string>
+    <string name="vm_err_backend_unavailable">后端不可用</string>
+    <string name="vm_err_usb_open">%1$s：无法打开 %2$s（可能已拔出，或权限被拒绝）</string>
+    <string name="vm_err_ds_grant">%1$s 无法看到 %2$s：该路径不在 Droidspaces 容器内（其 Android 存储选项共享 /storage/emulated/0）</string>
+    <string name="vm_err_start_app">无法启动 %1$s：%2$s</string>
+
+    <!-- Built-in apps from assets/apps/*.json -->
+    <string name="assetapp_bash_name">终端</string>
+    <string name="assetapp_bash_description">Debian shell，可访问下载文件夹并联网。</string>
+    <string name="assetapp_bash_category">系统</string>
+    <string name="assetapp_desktop_name">桌面</string>
+    <string name="assetapp_desktop_description">使用手机配色的 Linux 桌面，窗口可移动。从其开始菜单打开的应用共享此窗口。</string>
+    <string name="assetapp_desktop_category">系统</string>
+    <string name="assetapp_firefox_name">Firefox</string>
+    <string name="assetapp_firefox_description">在独立窗口和显示中运行桌面版 Firefox。</string>
+    <string name="assetapp_firefox_category">互联网</string>
+    <string name="assetapp_gimp_name">GIMP</string>
+    <string name="assetapp_gimp_description">图片编辑器，可访问图片文件夹但不联网。</string>
+    <string name="assetapp_gimp_category">图形</string>
+    <string name="assetapp_htop_name">htop</string>
+    <string name="assetapp_htop_description">进程查看器，只需其自身容器。</string>
+    <string name="assetapp_htop_category">系统</string>
+    <string name="assetapp_python_name">Python</string>
+    <string name="assetapp_python_description">离线 Python REPL，以只读方式访问文档。</string>
+    <string name="assetapp_python_category">开发</string>
+    <string name="assetapp_root_shell_name">Root 终端</string>
+    <string name="assetapp_root_shell_description">以 root 身份使用 Debian，可执行 apt install 和系统更改。PRoot 模式下这是伪 root：无法访问 Android。</string>
+    <string name="assetapp_root_shell_category">系统</string>
+    <string name="assetapp_xterm_name">xterm</string>
+    <string name="assetapp_xterm_description">经典 X terminal，在独立窗口中运行，适合首次测试显示。</string>
+    <string name="assetapp_xterm_category">系统</string>
+
+    <!-- Shortcuts.kt -->
+    <string name="shortcuts_tab">快捷方式</string>
+    <string name="shortcuts_claude_description">终端中的 Anthropic 编程代理。了解 Tessera 的工作方式，并会读取刚刚失败的记录。</string>
+    <string name="shortcuts_claude_installing">正在安装 Claude Code（仅首次运行）...</string>
+    <string name="shortcuts_claude_install_failed">安装失败；请查看上方输出。</string>
+
+    <!-- ContainerService.kt -->
+    <string name="svc_channel_running">Linux 运行中</string>
+    <string name="svc_starting">正在启动</string>
+    <string name="svc_installing">正在安装</string>
+    <string name="svc_removing">正在移除</string>
+    <plurals name="svc_jobs_waiting">
+        <item quantity="one">%1$d 个等待中</item>
+        <item quantity="other">%1$d 个等待中</item>
+    </plurals>
+    <string name="svc_downloading_linux">正在下载 Linux %1$d%%</string>
+    <string name="svc_installing_linux">正在安装 Linux</string>
+    <plurals name="svc_sessions_running">
+        <item quantity="one">%1$d 个会话正在运行</item>
+        <item quantity="other">%1$d 个会话正在运行</item>
+    </plurals>
+    <string name="svc_stop_all">全部停止</string>
+
+    <!-- TerminalActivity.kt -->
+    <string name="app_recents_title">%1$s（Linux）</string>
+
+    <!-- Updates.kt -->
+    <string name="updates_no_release">GitHub 的响应未包含任何发布版本</string>
+    <string name="updates_http_error">GitHub 返回 %1$d</string>
+</resources>

@@ -175,7 +175,7 @@ val BASE_LIBRARIES = listOf(
     "libxcb-keysyms1",
     "libfuse2t64|libfuse2", "libnss3", "libxkbcommon0", "libasound2t64|libasound2", "libxss1", "libxtst6", "libsecret-1-0",
     "libgtk-3-0t64|libgtk-3-0",
-    "ca-certificates", "fonts-dejavu-core",
+    "ca-certificates", "fonts-dejavu-core", "fonts-wqy-microhei",
 )
 
 /** Of [packages] ("a|b" for either), those none of whose names are in [installed]. */

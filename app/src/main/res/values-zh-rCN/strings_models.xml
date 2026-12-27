@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HomeLayout.kt -->
+    <string name="homesort_default">默认</string>
+    <string name="homesort_name">A 到 Z</string>
+    <string name="homesort_name_reversed">Z 到 A</string>
+    <string name="homesort_recent">最近使用</string>
+    <string name="homesort_category">分类</string>
+    <string name="homesort_manual">自定义顺序</string>
+
+    <string name="homeiconsize_small">小</string>
+    <string name="homeiconsize_medium">中</string>
+    <string name="homeiconsize_large">大</string>
+
+    <string name="widgetkind_app">应用</string>
+    <string name="widgetkind_app_description">启动一个应用</string>
+    <string name="widgetkind_running">运行中的应用</string>
+    <string name="widgetkind_running_description">当前在 Linux 中打开的内容</string>
+    <string name="widgetkind_stats">此手机</string>
+    <string name="widgetkind_stats_description">内存、存储和运行中的应用</string>
+    <string name="widgetkind_command">快捷命令</string>
+    <string name="widgetkind_command_description">运行一个快捷方式</string>
+
+    <!-- Appearance.kt -->
+    <string name="colormode_system">系统</string>
+    <string name="colormode_light">浅色</string>
+    <string name="colormode_dark">深色</string>
+
+    <!-- X11Window.kt -->
+    <string name="x11win_display_not_ready">应用的显示尚未就绪</string>
+    <string name="x11win_cast_failed">无法在 %1$s 显示应用</string>
+    <string name="x11win_picture_failed">无法使用该图片</string>
+    <string name="x11win_new_folder">新建文件夹</string>
+    <string name="x11win_dropped_file">拖放的文件</string>
+
+    <string name="x11win_usb_in_use">已与此应用共享</string>
+    <string name="x11win_usb_next_launch">从应用下次启动时共享</string>
+    <string name="x11win_usb_not_shared">未与此应用共享</string>
+
+    <string name="x11win_touch_direct">直接触摸</string>
+    <string name="x11win_touch_direct_detail">像手机应用一样：轻点、滑动滚动、双指缩放。</string>
+    <string name="x11win_touch_touchpad">触控板</string>
+    <string name="x11win_touch_touchpad_detail">屏幕作为触控板：移动指针，轻点点击，双指滚动。</string>
+    <string name="x11win_touch_simulated">触摸屏鼠标</string>
+    <string name="x11win_touch_simulated_detail">点击即点击触摸位置，拖动即拖动。适用于不支持触摸的应用。</string>
+
+    <string name="x11win_back_keyboard">显示键盘</string>
+    <string name="x11win_back_keyboard_detail">打开手机键盘；按返回键会再次关闭</string>
+    <string name="x11win_back_escape">Esc</string>
+    <string name="x11win_back_escape_detail">在大多数应用中关闭菜单、对话框和弹窗</string>
+    <string name="x11win_back_browser">返回键</string>
+    <string name="x11win_back_browser_detail">键盘上的返回键：在浏览器、文件管理器和 Steam 中返回</string>
+    <string name="x11win_back_mouse">鼠标返回键</string>
+    <string name="x11win_back_mouse_detail">鼠标侧键，适用于 Steam 等忽略键盘返回键的应用</string>
+
+    <string name="x11win_title_bars_small">小</string>
+    <string name="x11win_title_bars_medium">中</string>
+    <string name="x11win_title_bars_large">大</string>
+    <string name="x11win_title_bars_own">使用你的 xfwm4 主题</string>
+</resources>

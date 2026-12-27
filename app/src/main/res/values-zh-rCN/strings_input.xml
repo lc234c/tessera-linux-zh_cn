@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gamecontrols_jump">跳跃</string>
+    <string name="gamecontrols_run">运行</string>
+    <string name="gamecontrols_fire">开火</string>
+    <string name="trackpad_casting">投屏中</string>
+    <string name="trackpad_window_default">窗口</string>
+    <string name="trackpad_hint">单指移动 · 点按单击\n点按后按住拖动 · 双指滚动或右键</string>
+    <string name="trackpad_left">左</string>
+    <string name="trackpad_right">右</string>
+    <string name="trackpad_keyboard">键盘</string>
+</resources>

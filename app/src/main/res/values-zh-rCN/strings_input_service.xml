@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BtHidSink.kt -->
+    <string name="bthid_this_phone">此手机</string>
+    <string name="bthid_bt_off">蓝牙未开启</string>
+    <string name="bthid_no_hid_profile">此手机没有 HID 设备配置</string>
+    <string name="bthid_no_hid_profile_error">没有 HID 设备配置</string>
+    <string name="bthid_sdp_description">手机作为鼠标和键盘</string>
+    <string name="bthid_register_refused">Android 未将我们注册为 HID 设备</string>
+    <string name="bthid_nearby_permission">请授予“附近设备”权限以作为蓝牙键盘使用。</string>
+    <string name="bthid_refused">蓝牙拒绝了请求：%1$s</string>
+
+    <!-- PcInput.kt -->
+    <string name="pcinput_cable_out">数据线已拔出，手机不再作为 USB 鼠标和键盘。</string>
+    <string name="pcinput_usb_needs_root">USB 需要 root：HID 设备由 Android 配置，普通应用无法配置。</string>
+    <string name="pcinput_usb_setting_up">正在设置 USB 鼠标和键盘…</string>
+    <string name="pcinput_usb_ready">电脑会将其识别为 USB 鼠标和键盘。</string>
+    <string name="pcinput_usb_gadget_failed">USB 设备未能接受 HID 功能。</string>
+    <string name="pcinput_bt_needs_android9">蓝牙键盘需要 Android 9 或更高版本。</string>
+    <string name="pcinput_registering">正在注册为蓝牙键盘…</string>
+    <string name="pcinput_pair_prompt">在电脑上添加蓝牙设备并选择“%1$s”，或在下方连接到电脑。</string>
+    <string name="pcinput_waiting_for_pc">等待电脑连接。</string>
+    <string name="pcinput_connected_to">已连接到 %1$s。</string>
+    <string name="pcinput_connected_to_pc">已连接到电脑。</string>
+    <string name="pcinput_no_answer">Android 没有响应：此手机可能不支持作为蓝牙键盘。</string>
+    <string name="pcinput_connecting_to">正在连接到 %1$s…</string>
+    <string name="pcinput_connecting_to_pc">正在连接到电脑…</string>
+    <string name="pcinput_stays_hidden">手机保持不可见，新电脑无法找到它。请在下方连接到已配对的电脑，或将其设为可见。</string>
+
+    <!-- UsbHidSink.kt -->
+    <string name="usbhid_gadget_not_up">USB gadget 未启动</string>
+    <string name="usbhid_couldnt_open">无法以 root 身份打开 %1$s</string>
+
+    <!-- PhoneAdb.kt -->
+    <string name="phoneadb_write_wrapper">无法写入 %1$s：%2$s</string>
+    <string name="phoneadb_root_refused">root 请求被拒绝</string>
+    <string name="phoneadb_adbd_no_address">adbd 未报告监听地址</string>
+    <string name="phoneadb_usb_debugging_off">USB 调试已关闭；请在开发者选项中开启</string>
+    <string name="phoneadb_port_not_kept">无法通过 iptables 保留 adb 到手机的端口，因此仍处于关闭状态</string>
+    <string name="phoneadb_adbd_not_listening">adbd 未开始监听</string>
+    <string name="phoneadb_setup_failed">设置失败（%1$d）</string>
+
+    <!-- GuestShell.kt -->
+    <string name="guestshell_check_failed">%1$s 失败</string>
+    <string name="guestshell_end_of_stream">数据流已结束</string>
+    <string name="guestshell_no_answer">一分钟后未响应</string>
+    <string name="guestshell_stopped_with_reason">Linux shell 已停止：%1$s</string>
+    <string name="guestshell_stopped">Linux shell 已停止</string>
+
+    <!-- ChrootBackend.kt -->
+    <string name="chroot_not_flatpak">%1$s 不是 Flathub 应用</string>
+
+    <!-- DroidspacesBackend.kt -->
+    <string name="droidbackend_not_flatpak">%1$s 不是 Flathub 应用</string>
+
+    <!-- ProotBackend.kt -->
+    <string name="prootbackend_not_flatpak">%1$s 不是 Flathub 应用</string>
+    <string name="prootbackend_not_installed">它未安装在 PRoot 的 Linux 系统中（每种引擎各自独立）。请在此重新从 Flathub 安装，或切换到 Chroot 引擎。</string>
+
+    <!-- ContainerBackend.kt -->
+    <string name="containerbackend_cap_files">文件</string>
+    <string name="containerbackend_cap_network">网络</string>
+    <string name="containerbackend_cap_display">显示</string>
+    <string name="containerbackend_cap_audio">音频</string>
+    <string name="containerbackend_cap_devices">设备</string>
+    <string name="containerbackend_no_flatpak">%1$s 无法运行 Flathub 应用</string>
+</resources>

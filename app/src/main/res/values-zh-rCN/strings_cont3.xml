@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LinuxMedia.kt -->
+    <string name="linuxmedia_channel_name">Linux 媒体播放器</string>
+    <string name="linuxmedia_action_previous">上一个</string>
+    <string name="linuxmedia_action_pause">暂停</string>
+    <string name="linuxmedia_action_play">播放</string>
+    <string name="linuxmedia_action_next">下一步</string>
+
+    <!-- LinuxNotifications.kt -->
+    <string name="linuxnotif_channel_apps">Linux 应用</string>
+    <string name="linuxnotif_channel_urgent">Linux 应用（紧急）</string>
+
+    <!-- AndroidHandoff.kt -->
+    <string name="handoff_desktop_name">在 Android 中打开</string>
+    <string name="handoff_desktop_comment">交给手机上的应用</string>
+    <string name="handoff_cant_hand_file">无法将文件交给 Android；请在 Tessera 的“文件”标签中打开</string>
+    <string name="handoff_open_with">打开方式</string>
+    <string name="handoff_no_app">此手机上没有应用能打开该文件</string>
+
+    <!-- SessionManager.kt -->
+    <string name="sessionmgr_status_stopping">正在停止</string>
+    <string name="sessionmgr_status_running">运行中</string>
+    <string name="sessionmgr_status_exited">已退出（%1$d）</string>
+    <string name="sessionmgr_end_stopped">已停止</string>
+    <string name="sessionmgr_end_killed">被用户关闭</string>
+    <string name="sessionmgr_couldnt_start">无法启动：%1$s</string>
+    <string name="sessionmgr_couldnt_start_app">无法启动 %1$s：%2$s</string>
+    <string name="sessionmgr_session_didnt_start">会话未启动</string>
+    <string name="sessionmgr_clip_terminal">终端</string>
+</resources>

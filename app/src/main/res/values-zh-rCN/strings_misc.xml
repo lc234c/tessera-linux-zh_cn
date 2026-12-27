@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- container/OciRegistry.kt -->
+    <string name="oci_unsupported_abi">不支持的 ABI %1$s</string>
+    <string name="oci_too_many_redirects">重定向次数过多</string>
+    <string name="oci_redirect_no_location">重定向缺少 Location</string>
+    <string name="oci_blob_failed_http">数据块下载失败：HTTP %1$d</string>
+    <string name="oci_download_corrupted">下载内容已损坏：预期 %1$s，实际 %2$s</string>
+    <string name="oci_move_failed">无法将 %1$s 移动到目标位置</string>
+    <string name="oci_get_failed">GET %1$s：HTTP %2$d</string>
+    <string name="oci_no_platform_build">镜像没有 linux/%1$s 构建</string>
+    <string name="oci_single_layer_expected">预期单层镜像，但实际有 %1$d 层</string>
+    <string name="oci_unsupported_layer_type">不支持的层级类型 %1$s</string>
+
+    <!-- container/GpuDriver.kt -->
+    <string name="gpudriver_none">没有可驱动的 GPU（缺少 %1$s 或 %2$s）</string>
+    <string name="gpudriver_mali_unknown">Mali，型号未知</string>
+    <string name="gpudriver_mali_tested">%1$s（PanVK）</string>
+    <string name="gpudriver_mali_untested">%1$s 尚未使用 PanVK 测试（已测试：%2$s）</string>
+    <string name="gpudriver_adreno_unknown">Adreno，型号未知</string>
+    <string name="gpudriver_unsupported_renderer">%1$s 尚不被此构建的 GPU 驱动支持</string>
+
+    <!-- container/AppImages.kt -->
+    <string name="appimages_invalid_slug">不是有效的 AppImage 文件夹名：%1$s</string>
+    <string name="appimages_another_arch">另一种架构</string>
+
+    <!-- container/X11Server.kt -->
+    <string name="x11srv_no_display">会话没有显示</string>
+    <string name="x11srv_exited">X 服务已退出（%1$d）：%2$s</string>
+    <string name="x11srv_no_socket">X 服务未在 5 秒内创建 %1$s：%2$s</string>
+    <string name="x11srv_no_xkb">此构建没有 xkb 数据；请运行 scripts/x11/build-native.sh</string>
+
+    <!-- container/HostDevices.kt -->
+    <string name="hostdev_usb_device">USB 设备</string>
+    <string name="hostdev_gpu">GPU</string>
+
+    <!-- container/PermissionManifest.kt -->
+    <string name="permmanifest_bad_id">id“%1$s”必须匹配 %2$s</string>
+    <string name="permmanifest_exec_empty">exec 为空</string>
+    <string name="permmanifest_gui_needs_display">GUI 应用需要显示权限</string>
+    <string name="permmanifest_desktop_needs_gui">桌面环境需要 gui 权限</string>
+    <string name="permmanifest_bad_package">软件包名称“%1$s”无效</string>
+    <string name="permmanifest_bad_device">设备“%1$s”必须是 /dev/ 下的路径</string>
+    <string name="permmanifest_path_absolute">“%1$s”必须是绝对路径</string>
+    <string name="permmanifest_path_dotdot">“%1$s”不得包含 ..</string>
+    <string name="permmanifest_mount_reserved">无法挂载到 %1$s</string>
+
+    <!-- widgets/WidgetStats.kt -->
+    <string name="widgetstats_memory_text">已用 %1$s，共 %2$s</string>
+    <string name="widgetstats_storage_text">可用 %1$s / 共 %2$s</string>
+    <string name="widgetstats_memory_short">已用 %1$s</string>
+    <string name="widgetstats_storage_short">可用 %1$s</string>
+    <string name="widgetstats_running_short">%1$d 个运行中</string>
+    <string name="widgetstats_running_none">没有运行中的 Linux 应用</string>
+    <plurals name="widgetstats_running_apps">
+        <item quantity="one">%1$d 个 Linux 应用正在运行</item>
+        <item quantity="other">%1$d 个 Linux 应用正在运行</item>
+    </plurals>
+    <string name="widgetstats_unit_gb">GB</string>
+    <string name="widgetstats_unit_mb">MB</string>
+</resources>

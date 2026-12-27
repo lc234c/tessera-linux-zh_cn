@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ConfigFiles.kt -->
+    <string name="configfiles_group_shell">Shell</string>
+    <string name="configfiles_group_packages">软件包</string>
+    <string name="configfiles_group_network">网络</string>
+    <string name="configfiles_title_root_bashrc">root 的 .bashrc</string>
+    <string name="configfiles_hint_root_bashrc">每次 root shell（Root shell、安装）时运行</string>
+    <string name="configfiles_title_user_bashrc">用户的 .bashrc</string>
+    <string name="configfiles_hint_user_bashrc">每次普通用户 shell 时运行</string>
+    <string name="configfiles_title_system_bashrc">系统 bashrc</string>
+    <string name="configfiles_hint_system_bashrc">每次交互式 bash 运行，在 ~/.bashrc 之前</string>
+    <string name="configfiles_title_profile">登录配置</string>
+    <string name="configfiles_hint_profile">登录 shell 时运行；设置 PATH 和提示符</string>
+    <string name="configfiles_title_environment">环境变量</string>
+    <string name="configfiles_hint_environment">每次会话的 KEY=value 环境变量</string>
+    <string name="configfiles_title_sources">软件包源</string>
+    <string name="configfiles_hint_sources">apt 安装软件时使用的软件源</string>
+    <string name="configfiles_title_apt">apt 设置</string>
+    <string name="configfiles_hint_apt">启动器设置的 apt 选项</string>
+    <string name="configfiles_title_dns">DNS 服务器</string>
+    <string name="configfiles_hint_dns">容器内使用的 DNS 服务器</string>
+    <string name="configfiles_title_hosts">主机名映射</string>
+    <string name="configfiles_hint_hosts">静态主机名</string>
+    <string name="configfiles_permission_denied">权限被拒绝</string>
+    <string name="configfiles_write_failed">写入失败</string>
+    <string name="configfiles_bad_path">路径无效：%1$s</string>
+
+    <!-- LinuxThemes.kt -->
+    <string name="linuxthemes_no_gtk_theme">该文件中没有 GTK 主题（需要包含 gtk-3.0/gtk.css 的文件夹）</string>
+    <string name="linuxthemes_no_colors">无法读取主题颜色</string>
+</resources>
