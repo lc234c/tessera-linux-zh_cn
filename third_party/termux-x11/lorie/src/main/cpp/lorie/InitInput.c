@@ -90,6 +90,8 @@ lorieInitPointerButtons(DeviceIntPtr device) {
     btn_labels[4] = XIGetKnownProperty(BTN_LABEL_PROP_BTN_WHEEL_DOWN);
     btn_labels[5] = XIGetKnownProperty(BTN_LABEL_PROP_BTN_HWHEEL_LEFT);
     btn_labels[6] = XIGetKnownProperty(BTN_LABEL_PROP_BTN_HWHEEL_RIGHT);
+    btn_labels[7] = XIGetKnownProperty(BTN_LABEL_PROP_BTN_SIDE);
+    btn_labels[8] = XIGetKnownProperty(BTN_LABEL_PROP_BTN_EXTRA);
     /* don't know about the rest */
 
     if (!InitButtonClassDeviceStruct(device, NBUTTONS, btn_labels, map))
